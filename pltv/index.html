@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which new users will be worth it? · Joseph Sbeiti</title>
+<style>
+:root{color-scheme:dark;
+  --bg:#0d0f13;--card:#161920;--card2:#1d2129;--line:#2a2f39;--ink:#f3f4f6;--soft:#a1a7b3;--mute:#6b7280;
+  --r1:#ff4d4d;--r2:#ff8a1f;--r3:#ffcc29;--r4:#2ecc71;--r5:#1ea7ff;--r6:#8b5cf6;
+  --good:#2ecc71;--warn:#ffcc29;--bad:#ff4d4d;--accent:#1ea7ff;
+  --rainbow:linear-gradient(90deg,var(--r1),var(--r2),var(--r3),var(--r4),var(--r5),var(--r6))}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--rainbow);z-index:20}
+.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:15}
+.dots a{width:10px;height:10px;border-radius:50%;background:var(--line);display:block;position:relative;transition:.25s}
+.dots a.on{background:var(--ink);transform:scale(1.35)}
+.dots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:.78rem;color:var(--soft);opacity:0;transition:.2s;pointer-events:none}
+.dots a:hover span{opacity:1}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+.ch{padding:64px 0 16px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}
+.kicker i{width:26px;height:4px;border-radius:2px;background:var(--c,var(--accent));display:inline-block}
+h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.04;letter-spacing:-.03em;margin:0 0 18px;font-weight:800}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+.lead{font-size:1.15rem;color:var(--soft);max-width:680px;margin:0 0 26px}
+.lead b{color:var(--ink)}
+.grad{background:var(--rainbow);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid2>*,.compare>*,.method>*{min-width:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* hero */
+.hero{min-height:0;display:flex;flex-direction:column;justify-content:center;padding:64px 0 8px;position:relative}
+.hero .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;color:var(--soft);margin-bottom:18px}
+.hero .tag b{color:var(--ink)}
+.stripe{height:6px;border-radius:3px;background:var(--rainbow);width:140px;margin:0 0 20px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 12px;max-width:820px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.kpi b{display:block;font-size:2.4rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi span{color:var(--soft);font-size:.9rem}
+.kv{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}.kv em{font-style:normal;font-weight:700;font-size:1.05rem;color:var(--ink)}
+.kpi.loading b{color:var(--mute)}
+.small{font-size:.86rem;color:var(--mute)}
+.scrollcue{margin-top:18px;color:var(--mute);font-size:.88rem;display:flex;align-items:center;gap:10px}
+.scrollcue::before{content:"";width:2px;height:28px;background:var(--rainbow);border-radius:1px;animation:cue 1.6s infinite}
+@keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1)}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.stepc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;overflow:hidden}
+.stepc::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+.stepc .n{font-size:.8rem;color:var(--soft);font-weight:700}
+.stepc h3{margin:6px 0 6px;font-size:1.15rem}
+.stepc p{margin:0;color:var(--soft);font-size:.95rem}
+.callout{border-left:4px solid var(--c,var(--accent));background:var(--card);border-radius:0 14px 14px 0;padding:14px 18px;margin:20px 0 0;color:var(--soft);font-size:1rem}
+.callout b{color:var(--ink)}
+/* method */
+.method{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.method a{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;color:inherit;text-decoration:none;transition:.2s}
+.method a:hover{border-color:var(--soft);transform:translateY(-2px)}
+.method a>b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--n);color:#0d0f13;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.method a:nth-child(1){--n:var(--r1)}.method a:nth-child(2){--n:var(--r2)}.method a:nth-child(3){--n:var(--r3)}.method a:nth-child(4){--n:var(--r4)}.method a:nth-child(5){--n:var(--r5)}.method a:nth-child(6){--n:var(--r6)}
+.method h3{margin:2px 0 4px;font-size:1.02rem}
+.method .to{display:inline-block;margin-top:8px;font-size:.78rem;font-weight:700;color:var(--n)}.method p{margin:0;color:var(--soft);font-size:.92rem}
+@media(max-width:780px){.method{grid-template-columns:1fr}}
+/* data */
+.bigstat{font-size:3.4rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat span{color:var(--soft);font-size:.92rem}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--mute);font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+canvas{width:100%;display:block}
+.gloss{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:14px 0 0;font-size:.8rem}
+.gloss dt{color:var(--ink);font-weight:600}.gloss dd{margin:0;color:var(--soft)}
+.dlrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+td.fix{color:var(--r4);font-weight:600}td.gone{color:var(--r1);text-decoration:line-through}td.bad{color:var(--r3)}
+/* trainer */
+.trainer{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.trainer .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 12px;font-size:.84rem;font-weight:600;background:var(--card2);color:var(--soft)}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.pill.busy::before{background:var(--warn);animation:blink 1s infinite}.pill.ready::before{background:var(--good)}
+@keyframes blink{50%{opacity:.3}}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:16px 20px 0}
+.pbar{font-size:.84rem;color:var(--soft)}
+.pbar .track{height:8px;background:var(--card2);border-radius:4px;overflow:hidden;margin-top:6px}
+.pbar .fill{height:100%;width:0;background:var(--rainbow);transition:width .15s}
+.trainer .charts{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:14px 20px 8px}
+.trainer .foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--line);background:#13161c}
+.settings{display:none;gap:22px;flex-wrap:wrap;padding:16px 20px;border-top:1px solid var(--line);background:#13161c}
+.settings.open{display:flex}
+.settings label{display:flex;flex-direction:column;font-size:.82rem;color:var(--soft);gap:4px}
+.settings output{color:var(--ink);font-weight:700}
+input[type=range]{width:170px;accent-color:var(--accent)}
+button{font:inherit;font-size:.95rem;font-weight:600;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;transition:.15s}
+.btn{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.btn2{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn2:hover{border-color:var(--soft)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.hint{font-size:.85rem;color:var(--mute)}
+/* meters */
+.meter{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.meter .v{font-size:3rem;font-weight:800;letter-spacing:-.02em;line-height:1}
+.meter .lab{color:var(--soft);margin:4px 0 18px}
+.track2{position:relative;height:14px;background:var(--card2);border-radius:7px}
+.track2 .fill{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--rainbow);width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.track2 .mark{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+.track2 .base{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--mute);border:2px solid var(--bg);transform:translate(-50%,-50%)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:.82rem;color:var(--soft)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+details.more{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+details.more summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none}
+details.more summary::after{content:"+";float:right;color:var(--soft)}
+details.more[open] summary::after{content:"–"}
+details.more p{color:var(--soft);margin:0 0 14px}
+/* switch */
+.switchrow{display:flex;align-items:center;gap:14px;margin:0 0 18px;flex-wrap:wrap}
+.switch{position:relative;width:56px;height:32px;border-radius:16px;background:var(--card2);border:1px solid var(--line);cursor:pointer;padding:0;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--soft);transition:.25s}
+.switch[aria-checked=true]{background:var(--bad);border-color:var(--bad)}
+.switch[aria-checked=true]::after{left:27px;background:#fff}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cmp{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;transition:.3s}
+.cmp b{display:block;font-size:2.8rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.cmp span{color:var(--soft)}
+.cmp.danger{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad) inset}
+.cmp.danger b{color:var(--bad)}
+.verdict{margin-top:16px;font-size:1.05rem;min-height:3.2em;color:var(--soft)}
+.verdict b{color:var(--ink)}
+/* segmented */
+.seg{display:inline-flex;background:var(--card2);border-radius:999px;padding:4px;margin-bottom:14px}
+.seg button{background:transparent;color:var(--soft);padding:7px 16px;font-size:.88rem}
+.seg button.on{background:var(--ink);color:var(--bg)}
+/* user */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{background:var(--card2);color:var(--ink);border:1px solid var(--line);padding:7px 14px;font-size:.86rem;font-weight:500}
+.chip.on{border-color:var(--accent);color:var(--accent)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.form label{display:flex;flex-direction:column;font-size:.78rem;color:var(--soft);gap:4px;min-width:0}
+select,input[type=number]{font:inherit;font-size:.92rem;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;min-width:0}
+.result{display:flex;gap:28px;margin-bottom:10px;flex-wrap:wrap}
+.result b{display:block;font-size:2.5rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.result span{color:var(--soft);font-size:.9rem}
+/* monitor */
+.lights{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.light{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;transition:.3s}
+.light b{display:block;font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums}
+.light span{color:var(--soft);font-size:.88rem}
+.light .st{display:inline-block;margin-top:6px;font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.light.ok{border-color:rgba(46,204,113,.5)}.light.ok .st{color:var(--good)}
+.light.watch{border-color:rgba(255,204,41,.6)}.light.watch .st{color:var(--warn)}
+.light.alert{border-color:rgba(255,77,77,.7)}.light.alert .st{color:var(--bad)}
+.slider{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.slider input{width:min(380px,100%)}
+.slider output{font-size:1.6rem;font-weight:800;min-width:70px}
+/* code */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{background:var(--card2);color:var(--soft);padding:7px 14px;font-size:.84rem;font-weight:500}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+pre{margin:0;background:#0a0c10;border:1px solid var(--line);color:#d6dae1;border-radius:16px;padding:18px;overflow:auto;max-height:480px;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+pre .c{color:#6b7f74}pre .k{color:#7cc7ff}
+.math{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9rem;color:var(--ink);background:#0a0c10;border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 14px;overflow-x:auto;line-height:1.8}
+/* files */
+.files{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.file{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.file div{min-width:0}.file b{display:block;font-size:.95rem}.file span{font-size:.8rem;color:var(--soft)}
+.file .acts{display:flex;gap:6px;flex:none}.file button{padding:7px 12px;font-size:.82rem}
+@media(max-width:780px){.files{grid-template-columns:1fr}}
+/* mini joseph */
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:block}
+.mj{display:flex;gap:12px;align-items:flex-end;margin:0 0 22px;max-width:640px}
+.mj .bub{background:var(--card2);border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:10px 14px;font-size:.95rem;color:var(--ink);min-height:44px}
+.mj .who{display:block;font-size:.72rem;color:var(--soft);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.stack{display:grid}.stack>span{grid-area:1/1}.stack .ghost{visibility:hidden}
+.caret::after{content:"▍";color:var(--accent);animation:blink .8s infinite;margin-left:1px}
+#chat-btn{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);padding:6px 16px 6px 6px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#chat-btn .av{width:34px;height:34px}
+#chat{position:fixed;right:20px;bottom:80px;z-index:31;width:370px;max-height:min(560px,calc(100vh - 110px));display:none;flex-direction:column;background:#12151b;border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.55);overflow:hidden}
+#chat.open{display:flex;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+#chat header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+#chat header b{display:block;font-size:.95rem}#chat header span{font-size:.75rem;color:var(--soft)}
+#chat header button{margin-left:auto;background:transparent;color:var(--soft);padding:4px 10px;font-size:1.2rem}
+#msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:9px 13px;border-radius:16px;font-size:.92rem;line-height:1.5}
+.m.bot{background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start}
+.m.me{background:var(--accent);color:#04121d;border-bottom-right-radius:5px;align-self:flex-end;font-weight:500}
+.m a{color:var(--accent);font-weight:600;cursor:pointer}
+.typing span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--soft);margin-right:4px;animation:bounce 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{50%{transform:translateY(-4px);opacity:.5}}
+#qs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 14px;border-top:1px solid var(--line);max-height:150px;overflow-y:auto}
+#qs button{background:var(--card2);color:var(--ink);border:1px solid var(--line);padding:6px 11px;font-size:.8rem;font-weight:500}
+#qs button:hover{border-color:var(--accent)}
+.duo{display:flex;flex-direction:column;gap:12px;margin:24px 0 8px}
+.duo .line{display:flex;gap:10px;align-items:flex-end;opacity:0;transform:translateY(8px);transition:.4s}
+.duo .line.show{opacity:1;transform:none}
+.duo .line.r{flex-direction:row-reverse}
+.duo .line .bub{background:var(--card2);border:1px solid var(--line);border-radius:16px 16px 16px 5px;padding:9px 13px;max-width:78%;font-size:.95rem}
+.duo .line.r .bub{border-radius:16px 16px 5px 16px;background:#13261c;border-color:#1f4d33}
+.duo .both{align-self:center;text-align:center;font-weight:700;font-size:1.15rem;padding:12px 18px;border-radius:16px;background:var(--rainbow);color:#0d0f13}
+@media(max-width:780px){#chat{right:8px;left:8px;width:auto;bottom:76px}#chat-btn{right:12px;bottom:12px}}
+@media (prefers-reduced-motion:reduce){.caret::after{animation:none}.duo .line{transition:none}}
+/* next */
+.sub{font-size:1.15rem;margin:30px 0 12px}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;border-top:4px solid var(--c)}
+.vcard b{display:block;font-size:1.1rem;margin-bottom:6px}.vcard p{margin:0;color:var(--soft);font-size:.94rem}
+.go{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.go li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;color:var(--soft);font-size:.94rem}.go li b{color:var(--ink)}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative}
+.road>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;position:relative}
+.road>div::before{content:"";position:absolute;left:16px;right:16px;top:0;height:4px;border-radius:0 0 4px 4px;background:var(--c)}
+.road span{font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.road b{display:block;font-size:1.05rem;margin:4px 0 6px}.road p{margin:0;color:var(--soft);font-size:.9rem}
+.grid3>*,.road>*{min-width:0}
+@media(max-width:780px){.road{grid-template-columns:1fr}}
+.flash{animation:flash 1.4s ease}
+@keyframes flash{0%,40%{color:var(--ink);text-shadow:0 0 18px rgba(30,167,255,.9)}}
+/* closing */
+.closing{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:38px;position:relative;overflow:hidden}
+.closing::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--rainbow)}
+.closing ol{padding-left:20px;color:var(--soft)}.closing li{margin-bottom:8px}.closing li b{color:var(--ink)}
+footer{padding:40px 0 60px;color:var(--mute);font-size:.85rem;text-align:center}
+.locked{position:relative}
+.locked::after{content:"Model is training…";position:absolute;inset:0;background:rgba(13,15,19,.75);display:flex;align-items:center;justify-content:center;border-radius:20px;color:var(--soft);font-weight:600;backdrop-filter:blur(2px)}
+@media(max-width:780px){
+  body{font-size:16px}
+  .dots{display:none}
+  .ch{padding:48px 0 12px}
+  .kpis,.stats,.steps,.grid3,.lights{grid-template-columns:1fr}
+  .grid2,.compare,.bars,.trainer .charts{grid-template-columns:1fr}
+  .kpi b{font-size:2rem}.bigstat{font-size:2.6rem}
+  .closing{padding:26px 20px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav class="dots" id="dots"></nav>
+
+<div class="wrap">
+
+<header class="hero" id="top" data-name="Start">
+  <div><span class="tag">A side project by <b>Joseph Sbeiti</b> · <a href="../" style="color:inherit">back to my portfolio</a></span></div>
+  <div class="stripe"></div>
+  <h1>Which new users<br>will be <span class="grad">worth it?</span></h1>
+  <p class="lead">I built a model that predicts, one week after sign-up, how much a new user will bring in 90 days. So the ad budget goes to people who look like the valuable ones. <b>It runs live on this page.</b></p>
+  <div class="kpis">
+    <div class="kpi loading"><div class="kv"><b id="k-auc">–</b><em>AUC</em></div><span>How well it spots valuable users. 0.5 = coin flip, 1 = perfect. Job target: 0.75</span></div>
+    <div class="kpi loading"><div class="kv"><b id="k-sp">–</b><em>Spearman</em></div><span>How well it ranks users by value. 0 = random, 1 = perfect. Job target: 0.50</span></div>
+    <div class="kpi loading"><div class="kv"><b id="k-top">–</b><em>Top picks</em></div><span>The 10% highest-ranked new users bring <strong id="k-top-x" style="color:var(--ink)">3.3×</strong> more value than an average user.</span></div>
+  </div>
+  <p class="small" id="hero-status">Training the model in your browser…</p>
+  <div class="scrollcue">Scroll to see how it works</div>
+</header>
+
+<section class="ch" id="why" data-name="Why I built this">
+  <div class="closing reveal">
+    <div class="kicker" style="--c:var(--r6)"><i></i>Why I built this</div>
+    <h2>Every user in here is an Eva, looking for a bank that makes life easy.</h2>
+    <p class="lead" style="margin-bottom:0">A better value model means bunq's ad budget finds more of them, in every market it opens. That's the work I want to do, with your team. So I built a small version of it, end to end. <a href="#next">Jump to what it could bring →</a></p>
+    <div class="duo" id="duo"></div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:10px"><button class="btn2" id="duo-replay" style="padding:7px 14px;font-size:.84rem">Replay</button><span class="hint">Treebie is the model you can play with below.</span></div>
+    <p style="margin:22px 0 0;color:var(--soft)">Joseph Sbeiti</p>
+  </div>
+</section>
+
+<section class="ch" id="method" data-name="My method">
+  <div class="reveal">
+    <div class="kicker" style="--c:var(--r6)"><i></i>My method</div>
+    <h2>How I worked, in six steps.</h2>
+    <p class="lead">The order matters more than the algorithm. Each step links to the chapter where you can see it.</p>
+  </div>
+  <div class="method reveal">
+    <a href="#idea"><b>1</b><div><h3>Start from the business question</h3><p>What does Google need? A ranking of users and a value in euros. So I measure both, with the targets from the job description.</p></div></a>
+    <a href="#clean"><b>2</b><div><h3>Clean it, then look at it</h3><p>Fix duplicates, typos and missing values first. Then simple averages show which signals matter.</p></div></a>
+    <a href="#model"><b>3</b><div><h3>Test like real life</h3><p>Train on the past, check on the next month, test on later months the model never saw.</p></div></a>
+    <a href="#results"><b>4</b><div><h3>Beat a simple baseline</h3><p>The average value per channel and plan. A complex model must clearly beat it to be worth it.</p></div></a>
+    <a href="#leak"><b>5</b><div><h3>Try to break it</h3><p>Look for leaks, misleading metrics and channels where it's wrong, before trusting any number.</p></div></a>
+    <a href="#calib"><b>6</b><div><h3>Make it usable and keep watching it</h3><p>Euros Google can use, an explanation for every score, and an alarm when new users look different.</p></div></a>
+  </div>
+</section>
+
+<section class="ch" id="idea" data-name="The idea">
+  <div class="reveal">
+    <div class="kicker" style="--c:var(--r1)"><i></i>The idea</div>
+    <h2>Pay more for the users who matter.</h2>
+    <p class="lead">Google Ads can bid by value. It just needs to know what each new user is worth, long before 90 days have passed.</p>
+  </div>
+  <div class="steps reveal">
+    <div class="stepc" style="--c:var(--r2)"><div class="n">STEP 1</div><h3>Someone signs up</h3><p>From an ad, a referral, the app store…</p></div>
+    <div class="stepc" style="--c:var(--r4)"><div class="n">STEP 2</div><h3>First 7 days</h3><p>Deposit, card, transactions, salary, savings.</p></div>
+    <div class="stepc" style="--c:var(--r5)"><div class="n">STEP 3</div><h3>Predict 90-day value</h3><p>Sent to Google, which bids more for look-alikes.</p></div>
+  </div>
+</section>
+
+<section class="ch" id="data" data-name="The data">
+  <div class="reveal">
+    <div class="kicker" style="--c:var(--r2)"><i></i>The data</div>
+    <h2>Which users will bring us more value?</h2>
+    <p class="lead">24,000 simulated users over 12 months. I generated them myself, so a good score here proves the method works end to end, not that these exact signals predict real users. That is what real data would tell us.</p>
+  </div>
+  <div class="stats reveal">
+    <div class="stat"><div class="bigstat" id="s-zero">–</div><span>bring €0 in 90 days</span></div>
+    <div class="stat"><div class="bigstat" id="s-mid">–</div><span>bring a little, under €20</span></div>
+    <div class="stat"><div class="bigstat" id="s-val">–</div><span>bring €20 or more ("valuable")</span></div>
+  </div>
+  <p class="hint reveal" id="s-top" style="margin:-4px 0 18px">–</p>
+  <div class="grid2 reveal">
+    <div class="card"><canvas id="c-hist" height="250"></canvas></div>
+    <div class="card"><h3 style="margin:0 0 10px;font-size:1rem">What we know about each user</h3>
+      <dl class="gloss">
+        <dt>channel</dt><dd>where they came from: Google search, Google PMax, social, referral, organic, app store</dd>
+        <dt>country · device · plan · age</dt><dd>who they are, at sign-up</dd>
+        <dt>first deposit</dt><dd>first money put in the account (€)</dd>
+        <dt>card activated</dt><dd>card turned on in week 1 (yes/no)</dd>
+        <dt>tx week 1</dt><dd>payments made in the first 7 days</dd>
+        <dt>salary IBAN · savings</dt><dd>salary moved in, savings opened (yes/no)</dd>
+        <dt>90-day value</dt><dd>what the user earns the bank in 90 days. <b style="color:var(--ink)">This is what we predict.</b></dd>
+      </dl></div>
+  </div>
+  <div class="callout reveal" style="--c:var(--r2)"><b>My choice:</b> the model predicts <b>log(1 + value)</b> instead of raw euros. The log squashes big numbers, so a few very big users don't take over the model. And split by <b>time</b>: train on months 1–8, tune on month 9, test on months 10–12, like in real life.</div>
+</section>
+
+<section class="ch" id="clean" data-name="Cleaning">
+  <div class="reveal">
+    <div class="kicker" style="--c:var(--r3)"><i></i>Cleaning</div>
+    <h2>Before modelling, clean the export.</h2>
+    <p class="lead">Real exports are messy. To show how I clean data, I added typical problems to the raw export on purpose, then removed them step by step. The model only ever sees the clean version.</p>
+  </div>
+  <div class="stats reveal">
+    <div class="stat"><div class="bigstat" id="c-raw">–</div><span>rows in the raw export</span></div>
+    <div class="stat"><div class="bigstat" id="c-fixed">–</div><span>problems found and fixed</span></div>
+    <div class="stat"><div class="bigstat" id="c-clean">–</div><span>clean rows, one per real user</span></div>
+  </div>
+  <div class="card reveal">
+    <div class="seg" id="ba-seg"><button data-v="before" class="on">Before</button><button data-v="after">After</button></div>
+    <div class="scroll"><table id="ba-table"></table></div>
+    <p class="hint" id="ba-hint" style="margin:10px 0 0"></p>
+  </div>
+  <div class="card reveal" style="margin-top:16px">
+    <h3 style="margin:0 0 10px;font-size:1rem">What I did, in order</h3>
+    <div class="scroll"><table id="clean-log"></table></div>
+  </div>
+  <div class="callout reveal" style="--c:var(--r3)"><b>My choice:</b> missing ages are filled with the median age of the <b>training months only</b>. Using all months would let information from the test period leak into training.</div>
+  <div class="dlrow reveal">
+    <button class="btn" data-csv="raw">Download raw export (CSV)</button>
+    <button class="btn2" data-csv="clean">Download clean data (CSV)</button>
+    <span class="hint">Simulated users, generated with seed 42.</span>
+  </div>
+</section>
+
+<section class="ch" id="insights" data-name="First insights">
+  <div class="reveal">
+    <div class="kicker" style="--c:var(--r4)"><i></i>First insights</div>
+    <h2>What the clean data already tells us.</h2>
+    <p class="lead">Simple group averages on the training months, before any model. They show which signals matter and what the model should learn.</p>
+  </div>
+  <div class="stats reveal" id="insight-cards"></div>
+  <div class="card reveal"><canvas id="c-ins" height="260"></canvas></div>
+  <div class="callout reveal" style="--c:var(--r4)"><b>What this told me:</b> what users do in week 1 matters more than where they come from. So the model needs those early signals, and the channel alone (the simple rule) won't be enough.</div>
+</section>
+
+<section class="ch" id="model" data-name="The model">
+  <div class="reveal">
+    <div class="kicker" style="--c:var(--r3)"><i></i>The model</div>
+    <h2>Small trees, one after another.</h2>
+    <p class="lead">Gradient boosting, the idea behind XGBoost: each new tree fixes the mistakes of the previous ones. I wrote it from scratch so you can watch it learn.</p>
+  </div>
+  <div class="trainer reveal" id="trainer">
+    <div class="top"><span class="pill" id="pill">Waiting</span><span class="hint" id="train-info">Each model is a team of small decision trees, built one by one</span></div>
+    <div class="bars">
+      <div class="pbar"><b style="color:var(--ink)">Model A</b> · will this user bring €20 or more? <span id="pb1-t"></span><div class="track"><div class="fill" id="pb1"></div></div></div>
+      <div class="pbar"><b style="color:var(--ink)">Model B</b> · how many euros will they bring? <span id="pb2-t"></span><div class="track"><div class="fill" id="pb2"></div></div></div>
+    </div>
+    <div class="charts">
+      <canvas id="c-curve-clf" height="230"></canvas>
+      <canvas id="c-curve-reg" height="230"></canvas>
+    </div>
+    <div class="settings" id="settings">
+      <label>Max trees <output id="o-trees">200</output><input type="range" id="trees" min="50" max="400" step="10" value="200"></label>
+      <label>Tree depth <output id="o-depth">4</output><input type="range" id="depth" min="2" max="8" value="4"></label>
+      <label>Learning rate <output id="o-lr">0.10</output><input type="range" id="lr" min="0.02" max="0.4" step="0.01" value="0.10"></label>
+    </div>
+    <div class="foot">
+      <button class="btn" id="train" disabled>Train again</button>
+      <button class="btn2" id="toggle-settings">Settings</button>
+      <span class="hint">Tip: depth 8 + learning rate 0.4 shows overfitting.</span>
+    </div>
+  </div>
+  <div class="callout reveal" style="--c:var(--r3)"><b>My choice:</b> stop at the tree where month 9 scores best (the dashed line), not at the end. After that, the grey line still climbs, but the model is only memorising the training users.</div>
+</section>
+
+<section class="ch" id="results" data-name="Results">
+  <div class="reveal">
+    <div class="kicker" style="--c:var(--r4)"><i></i>Results</div>
+    <h2>Above target, on months it never saw.</h2>
+    <p class="lead">Tested on months 10–12, compared with a simple rule: the average value per channel and plan. "Valuable" means €20 or more in 90 days, a threshold I chose.</p>
+  </div>
+  <div class="grid2 reveal">
+    <div class="meter"><div class="v" id="m-auc">–</div><div class="lab">AUC · can it spot valuable users?</div><div class="track2" id="t-auc"><div class="fill"></div></div></div>
+    <div class="meter"><div class="v" id="m-sp">–</div><div class="lab">Spearman · does it rank them in the right order?</div><div class="track2" id="t-sp"><div class="fill"></div></div></div>
+  </div>
+  <div class="legend reveal"><span><i style="background:var(--rainbow)"></i>model</span><span><i style="background:var(--mute)"></i>simple rule</span><span><i style="background:var(--ink);border-radius:0;width:3px"></i>target</span></div>
+  <details class="more reveal"><summary>Why not just use accuracy?</summary><p id="acc-text"></p></details>
+</section>
+
+<section class="ch" id="leak" data-name="The trap">
+  <div class="reveal">
+    <div class="kicker" style="--c:var(--r1)"><i></i>The trap</div>
+    <h2>Too good to be true usually is.</h2>
+    <p class="lead">Card spend on day 60 predicts value very well. But we need the answer on day 7. Switch it on and see what happens.</p>
+  </div>
+  <div class="reveal">
+    <div class="switchrow"><button class="switch" id="leak-switch" role="switch" aria-checked="false" aria-label="Use day-60 data" disabled></button><span id="leak-label">Use day-60 card spend <span class="hint" id="leak-ready">(preparing…)</span></span></div>
+    <div class="compare">
+      <div class="cmp" id="cmp-auc"><b id="l-auc">–</b><span>AUC</span></div>
+      <div class="cmp" id="cmp-sp"><b id="l-sp">–</b><span>Spearman</span></div>
+    </div>
+    <p class="verdict" id="leak-verdict">Only data available on day 7 is used.</p>
+  </div>
+</section>
+
+<section class="ch" id="calib" data-name="Euros">
+  <div class="reveal">
+    <div class="kicker" style="--c:var(--r5)"><i></i>Euros for Google</div>
+    <h2>Right order is not enough. Google needs an amount.</h2>
+    <p class="lead" id="calib-lead">Because the model learns on a log scale, its raw euros come out too low. One correction factor, learned on training data, fixes the level without changing the order.</p>
+    <p class="hint" style="margin:-14px 0 22px;max-width:680px">Why euros if bunq users hold many currencies? The value we predict is what a user earns bunq, reported in one currency (here euros). Google Ads accepts each value with its currency code, so other currencies work the same way.</p>
+  </div>
+  <div class="card reveal" data-lock>
+    <div class="seg" id="calib-seg"><button data-v="raw">Raw model</button><button data-v="cal" class="on">Calibrated</button></div>
+    <canvas id="c-channels" height="270"></canvas>
+    <p class="hint" id="calib-check" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+<section class="ch" id="user" data-name="Try a user">
+  <div class="reveal">
+    <div class="kicker" style="--c:var(--r6)"><i></i>Try a user</div>
+    <h2>Every prediction can be explained.</h2>
+    <p class="lead">Pick a profile or change anything. You see the prediction and what pushed it up or down.</p>
+  </div>
+  <div class="grid2 reveal" id="user-box" data-lock>
+    <div class="card">
+      <div class="chips" id="presets"></div>
+      <div class="form" id="user-form"></div>
+    </div>
+    <div class="card">
+      <div class="result"><div><b id="u-prob">–</b><span>chance to be valuable</span></div><div><b id="u-value">–</b><span>predicted 90-day value</span></div></div>
+      <canvas id="c-contrib" height="270"></canvas>
+    </div>
+  </div>
+  <details class="more reveal"><summary>What does the model rely on overall?</summary><canvas id="c-imp" height="280" style="margin-bottom:14px"></canvas></details>
+</section>
+
+<section class="ch" id="business" data-name="Business">
+  <div class="reveal">
+    <div class="kicker" style="--c:var(--r4)"><i></i>Business</div>
+    <h2 id="biz-title">The top 10% it picks bring a third of the value.</h2>
+    <p class="lead" id="biz-lead"></p>
+  </div>
+  <div class="card reveal"><canvas id="c-deciles" height="270"></canvas></div>
+</section>
+
+<section class="ch" id="monitor" data-name="Monitoring">
+  <div class="reveal">
+    <div class="kicker" style="--c:var(--r2)"><i></i>Monitoring</div>
+    <h2>A new campaign changes who signs up.</h2>
+    <p class="lead">Month 13: drag the share of sign-ups coming from social media. PSI measures how much a group changed compared with the training months: below 0.10 stable, above 0.25 investigate. It works from day 1, while real 90-day values only arrive 3 months later.</p>
+  </div>
+  <div class="card reveal" data-lock>
+    <div class="slider"><input type="range" id="social" min="5" max="70" value="40"><output id="o-social">40%</output><span class="hint">of new users from social (normally 20%)</span></div>
+    <div class="lights" id="lights"></div>
+    <p class="verdict" id="monitor-text" style="margin-bottom:0"></p>
+  </div>
+</section>
+
+<section class="ch" id="next" data-name="What's next">
+  <div class="reveal">
+    <div class="kicker" style="--c:var(--r1)"><i></i>What's next</div>
+    <h2>So what does it bring, and how do we make it real?</h2>
+    <p class="lead">A model only matters if it changes a decision. Here's the value, where it can go, and how I'd get there with real data.</p>
+  </div>
+  <h3 class="sub reveal">The value</h3>
+  <div class="grid3 reveal">
+    <div class="vcard" style="--c:var(--r4)"><b>Smarter ad spend</b><p>Google bids for value, not just sign-ups. More budget goes to people like the top 10%, who bring about a third of the value. Less goes to people who never use the account.</p></div>
+    <div class="vcard" style="--c:var(--r5)"><b>12 weeks earlier</b><p>The real 90-day value arrives 3 months later, too late for bidding. A day-7 prediction lets campaigns learn almost right away.</p></div>
+    <div class="vcard" style="--c:var(--r3)"><b>Useful beyond ads</b><p>The insights (salary IBAN, card activation, first-week payments) tell the onboarding team which early actions to encourage.</p></div>
+  </div>
+  <h3 class="sub reveal">Where it can go</h3>
+  <div class="grid2 reveal">
+    <ul class="go">
+      <li><b>More ad platforms:</b> the same values can feed other platforms that bid on value, like Meta and TikTok.</li>
+      <li><b>Budget by channel and country:</b> move money to where predicted value per euro is highest.</li>
+      <li><b>Onboarding nudges:</b> help users who look like they could become valuable take those first steps.</li>
+    </ul>
+    <ul class="go">
+      <li><b>New markets:</b> as bunq opens new countries, retrain on local users and watch PSI closely, because new populations behave differently.</li>
+      <li><b>Earlier predictions:</b> a day-1 or day-3 version for faster bidding.</li>
+      <li><b>Same method, other questions:</b> churn risk, who to offer savings or a higher plan.</li>
+    </ul>
+  </div>
+  <h3 class="sub reveal">How I'd do it</h3>
+  <div class="road reveal">
+    <div style="--c:var(--r2)"><span>Month 1</span><b>Understand</b><p>Audit what's really known at day 7. Agree with marketing and finance on what "value" means. Build the baseline on real data.</p></div>
+    <div style="--c:var(--r3)"><span>Months 2–3</span><b>Build</b><p>Train on real data with a time split. Calibrate per channel and currency. Explanations marketing can read.</p></div>
+    <div style="--c:var(--r4)"><span>Months 4–5</span><b>Prove</b><p>Test on one campaign next to a normal one. Measure 90-day value per euro spent, not cost per sign-up.</p></div>
+    <div style="--c:var(--r5)"><span>Months 6–9</span><b>Scale and watch</b><p>Daily scoring sent to Google Ads automatically, PSI alerts, regular retraining. Reach the role's targets within 9 months.</p></div>
+  </div>
+</section>
+
+<section class="ch" id="code" data-name="Code">
+  <div class="reveal">
+    <div class="kicker" style="--c:var(--r5)"><i></i>Under the hood</div>
+    <h2>The code running this page.</h2>
+    <p class="lead">Read live from the page, not pasted. The Python tab is the original pipeline with the real XGBoost library.</p>
+  </div>
+  <details class="more reveal"><summary>The math in 4 lines</summary>
+    <div class="math">gradient: g = p − y · h = p(1 − p) &nbsp;(log loss) &nbsp;|&nbsp; g = pred − y · h = 1 &nbsp;(squared error)<br>
+    split gain = ½ [ G<sub>L</sub>²/(H<sub>L</sub>+λ) + G<sub>R</sub>²/(H<sub>R</sub>+λ) − G²/(H+λ) ]<br>
+    leaf weight = −G / (H + λ)<br>
+    new score = old score + learning rate × leaf weight</div>
+    <p>Each tree tests every split, keeps the one with the highest gain, and sees a random 80% of users and features. λ = 1 stops leaves from trusting tiny groups.</p>
+  </details>
+  <div class="reveal" style="margin-top:16px"><div class="tabs" id="tabs"></div><pre id="code-view"></pre></div>
+</section>
+
+<section class="ch" id="download" data-name="Download">
+  <div class="reveal">
+    <div class="kicker" style="--c:var(--r4)"><i></i>Take it with you</div>
+    <h2>Run it yourself in one minute.</h2>
+    <p class="lead">The Python version cleans the raw export, trains with the real XGBoost library (40,000 users for training, 12,000 for the test), saves both models and the before/after CSVs, and scores new users. Tested in a clean environment.</p>
+  </div>
+  <div class="card reveal">
+    <div class="files" id="files"></div>
+    <div class="math" style="margin:16px 0 8px">pip install -r requirements.txt<br>python pltv_model.py &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# about 15 s · cleans 53,048 rows · AUC 0.81 · Spearman 0.56<br>python predict_example.py &nbsp;# scores 2 example users</div>
+    <p class="hint" style="margin:0">Results can move by about 0.01 with other library versions. This page uses my JavaScript version of the algorithm on 24,000 users, so it shows <span id="js-scores">0.80 and 0.55</span>.</p>
+  </div>
+</section>
+
+
+<button id="chat-btn" aria-label="Ask Mini Joseph"><svg class="av"><use href="#av-mj"/></svg>Ask Mini Joseph</button>
+<div id="chat" role="dialog" aria-label="Chat with Mini Joseph">
+  <header><svg class="av"><use href="#av-mj"/></svg><div><b>Mini Joseph</b><span>Scripted answers written by Joseph</span></div><button id="chat-x" aria-label="Close">×</button></header>
+  <div id="msgs"></div>
+  <div id="qs"></div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d4d"/><stop offset=".25" stop-color="#ff8a1f"/><stop offset=".5" stop-color="#ffcc29"/><stop offset=".7" stop-color="#2ecc71"/><stop offset=".85" stop-color="#1ea7ff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+    <radialGradient id="mjshade" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient><clipPath id="mjclip"><circle cx="60" cy="60" r="58"/></clipPath><symbol id="av-mj" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#6EF2D2" opacity=".9"/><circle cx="60" cy="60" r="58" fill="url(#mjshade)"/><g clip-path="url(#mjclip)"><path d="M14 124c3-24 22-36 46-36s43 12 46 36z" fill="#15171f"/><path d="M49 89l11 17 11-17-5-3-6 7-6-7z" fill="#F4F4F2"/><path d="M51 76h18v14l-9 6-9-6z" fill="#D9AE88"/><ellipse cx="33" cy="60" rx="5" ry="7.5" fill="#D9AE88"/><ellipse cx="87" cy="60" rx="5" ry="7.5" fill="#D9AE88"/><ellipse cx="60" cy="58" rx="26.5" ry="31" fill="#E6BD98"/><path d="M35 63c1 17 12 28 25 28s24-11 25-28c-4 11-12 18-25 18s-21-7-25-18z" fill="#2a1c16" opacity=".28"/><path transform="translate(60 71.2) scale(1.12 1.25) translate(-60 -65.6)" fill="#241712" d="M50.5 65.6q4.6-3.6 9.5-1.3q4.9-2.3 9.5 1.3q-4.7 1.7-9.5.5q-4.8 1.2-9.5-.5z"/><path transform="translate(60 77) scale(1.05 .8) translate(-60 -69.5)" fill="#241712" d="M49.5 72.2q10.5 3.8 21 0q1 7.4-4 11.4q-6 3.4-13 0q-5-4-4-11.4z"/><path d="M60 56q-3 7 0 10q3 0 4.5-2" fill="none" stroke="#B88763" stroke-width="1.6" stroke-linecap="round"/><path d="M51 75q9 7 18 0" fill="none" stroke="#5B2A22" stroke-width="2.4" stroke-linecap="round"/><g transform="translate(49 54)"><ellipse rx="5.6" ry="4.2" fill="#fff"/><circle r="2.7" fill="#1b1412"/></g><g transform="translate(71 54)"><ellipse rx="5.6" ry="4.2" fill="#fff"/><circle r="2.7" fill="#1b1412"/></g><path d="M42 46q7-4 13 0" fill="none" stroke="#1b1412" stroke-width="3.6" stroke-linecap="round"/><path d="M65 46q6-4 13 0" fill="none" stroke="#1b1412" stroke-width="3.6" stroke-linecap="round"/><g fill="#1b1412"><circle cx="34" cy="40" r="8"/><circle cx="40" cy="31" r="8.5"/><circle cx="49" cy="26" r="9"/><circle cx="59" cy="24" r="9.5"/><circle cx="69" cy="25" r="9"/><circle cx="78" cy="30" r="8.5"/><circle cx="85" cy="38" r="8"/><circle cx="38" cy="48" r="5.5"/><circle cx="83" cy="47" r="5.5"/><circle cx="45" cy="36" r="6"/><circle cx="55" cy="32" r="6.5"/><circle cx="65" cy="32" r="6.5"/><circle cx="75" cy="36" r="6"/><circle cx="31" cy="50" r="4.5"/><circle cx="88" cy="52" r="4.5"/><circle cx="52" cy="22" r="6"/><circle cx="66" cy="21" r="6"/><path d="M41 28q3 -4 6 0" fill="none" stroke="#3a2a22" stroke-width="1.4" stroke-linecap="round"/><path d="M53 24q3 -4 6 0" fill="none" stroke="#3a2a22" stroke-width="1.4" stroke-linecap="round"/><path d="M67 27q3 -4 6 0" fill="none" stroke="#3a2a22" stroke-width="1.4" stroke-linecap="round"/><path d="M77 36q3 -4 6 0" fill="none" stroke="#3a2a22" stroke-width="1.4" stroke-linecap="round"/><path d="M34 38q3 -4 6 0" fill="none" stroke="#3a2a22" stroke-width="1.4" stroke-linecap="round"/></g></g><circle cx="60" cy="60" r="57" fill="none" stroke="url(#rb)" stroke-width="4"/></symbol>
+    <symbol id="av-tree" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#1d2129" stroke="#2ecc71" stroke-width="2"/><rect x="18" y="24" width="4" height="10" rx="1.5" fill="#8a5a3b"/><circle cx="14" cy="18" r="7" fill="#2ecc71"/><circle cx="26" cy="18" r="7" fill="#27b863"/><circle cx="20" cy="12" r="8" fill="#34d27a"/><circle cx="17" cy="16" r="1.6" fill="#fff"/><circle cx="23" cy="16" r="1.6" fill="#fff"/><circle cx="17.3" cy="16.3" r=".8" fill="#0d0f13"/><circle cx="23.3" cy="16.3" r=".8" fill="#0d0f13"/><path d="M17.5 20c1.5 1.2 3.5 1.2 5 0" stroke="#0d0f13" stroke-width="1" fill="none" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+<footer>Simulated data · Python, XGBoost and plain JavaScript · Claude Code as coding assistant · not affiliated with bunq</footer>
+</div>
+
+<script>
+// ---------- random numbers (seeded, so every run gives the same data) ----------
+function makeRng(seed) {
+  let s = seed >>> 0;
+  const rand = () => {
+    s = (s + 0x6D2B79F5) >>> 0;
+    let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const normal = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
+  const pick = (items, probs) => {
+    let r = rand(), acc = 0;
+    for (let i = 0; i < items.length; i++) { acc += probs[i]; if (r < acc) return items[i]; }
+    return items[items.length - 1];
+  };
+  const poisson = (lambda) => {
+    const L = Math.exp(-lambda); let k = 0, p = 1;
+    do { k++; p *= rand(); } while (p > L);
+    return k - 1;
+  };
+  return { rand, normal, pick, poisson };
+}
+
+const sigmoid = (x) => 1 / (1 + Math.exp(-x));
+
+// ---------- simulated users ----------
+const CHANNELS = ["google_search", "google_pmax", "social", "referral", "organic", "app_store"];
+const CHANNEL_MIX = [0.28, 0.17, 0.20, 0.10, 0.15, 0.10];
+const COUNTRIES = ["NL", "DE", "FR", "IT", "ES", "BE", "Other"];
+const COUNTRY_MIX = [0.30, 0.18, 0.16, 0.12, 0.10, 0.06, 0.08];
+const PLANS = ["free", "core", "pro", "elite"];
+const PLAN_MIX = [0.45, 0.30, 0.17, 0.08];
+const DEVICES = ["ios", "android"];
+
+// hidden "quality" of each segment, only used to generate the data
+const QUALITY = {
+  channel: { google_search: .25, google_pmax: -.10, social: -.35, referral: .45, organic: .20, app_store: 0 },
+  country: { NL: .30, DE: .15, FR: .05, IT: -.05, ES: -.10, BE: .10, Other: -.20 },
+  plan: { free: -.6, core: 0, pro: .5, elite: 1 },
+};
+
+function channelMixWithSocial(socialShare) {
+  const others = CHANNEL_MIX.map((p, i) => (CHANNELS[i] === "social" ? 0 : p));
+  const rest = others.reduce((a, b) => a + b, 0);
+  return CHANNELS.map((c, i) => (c === "social" ? socialShare : others[i] / rest * (1 - socialShare)));
+}
+
+function simulateUsers(n, firstMonth, months, rng, channelMix = CHANNEL_MIX) {
+  const users = [];
+  for (let i = 0; i < n; i++) {
+    const u = {
+      month: firstMonth + Math.floor(rng.rand() * months),
+      channel: rng.pick(CHANNELS, channelMix),
+      country: rng.pick(COUNTRIES, COUNTRY_MIX),
+      device: rng.pick(DEVICES, [0.55, 0.45]),
+      plan: rng.pick(PLANS, PLAN_MIX),
+      age: Math.round(Math.min(75, Math.max(18, 32 + 9 * rng.normal()))),
+    };
+    const intent = QUALITY.channel[u.channel] + QUALITY.country[u.country] + QUALITY.plan[u.plan]
+      + (u.device === "ios" ? .15 : 0) + .01 * (u.age - 32) + rng.normal();
+
+    // what we can see in the first 7 days
+    u.first_deposit = rng.rand() < sigmoid(intent + .3) ? Math.round(Math.exp(5 + .6 * intent + rng.normal())) : 0;
+    u.card_activated = rng.rand() < sigmoid(1.2 * (intent + .2)) ? 1 : 0;
+    u.tx_7d = rng.poisson(Math.min(40, Math.exp(.9 + .5 * intent)));
+    u.salary_iban = rng.rand() < sigmoid(1.5 * (intent - 1.2)) ? 1 : 0;
+    u.savings_opened = rng.rand() < sigmoid(intent - .5) ? 1 : 0;
+    u.days_to_deposit = u.first_deposit > 0 ? Math.floor(rng.rand() * 8) : 8;
+
+    // what we want to predict: revenue over 90 days (many zeros, long tail)
+    const active = rng.rand() < sigmoid(1.4 * (intent + .1));
+    u.value_90d = active ? Math.round(100 * Math.exp(2.3 + .55 * intent + .8 * rng.normal())) / 100 : 0;
+    u.valuable = u.value_90d >= 20 ? 1 : 0;
+    // leaky on purpose: only known on day 60, long after we need the prediction
+    u.card_spend_day60 = active ? Math.round(u.value_90d * (3 + 3 * rng.rand())) : 0;
+    users.push(u);
+  }
+  return users;
+}
+
+// ---------- a realistic raw export, then cleaning ----------
+// Real exports are never clean. To show how I clean data, I add typical problems
+// on purpose (clearly labelled), then remove them with cleanUsers() below.
+const CHANNEL_VARIANTS = {
+  google_search: ["Google Search", "google-search", "GOOGLE_SEARCH "], google_pmax: ["Google PMax", "google pmax"],
+  social: ["Social", "social "], referral: ["Referral", "REFERRAL"], organic: ["Organic", " organic"], app_store: ["App Store", "app-store"],
+};
+const RAW_COLUMNS = ["user_id", "signup_month", "channel", "country", "device", "plan", "age", "first_deposit", "card_activated",
+  "tx_7d", "salary_iban", "savings_opened", "days_to_deposit", "value_90d", "card_spend_day60"];
+
+function makeRawExport(users, rng) {
+  const toRaw = (u) => ({ user_id: u.id, signup_month: String(u.month), channel: u.channel, country: u.country, device: u.device, plan: u.plan,
+    age: String(u.age), first_deposit: String(u.first_deposit), card_activated: String(u.card_activated), tx_7d: String(u.tx_7d),
+    salary_iban: String(u.salary_iban), savings_opened: String(u.savings_opened), days_to_deposit: String(u.days_to_deposit),
+    value_90d: u.value_90d.toFixed(2), card_spend_day60: String(u.card_spend_day60) });
+  const raw = [];
+  for (const u of users) {
+    const r = toRaw(u);
+    if (rng.rand() < 0.08) { const v = CHANNEL_VARIANTS[u.channel]; r.channel = v[Math.floor(rng.rand() * v.length)]; }   // labels typed differently
+    if (u.first_deposit > 0 && rng.rand() < 0.05) r.first_deposit = "€" + u.first_deposit + ",00";                      // amount stored as text
+    if (u.first_deposit > 0 && rng.rand() < 0.003) r.first_deposit = "-" + u.first_deposit;                             // sign error in the export
+    if (rng.rand() < 0.03) r.age = "";                                                                                  // missing
+    else if (rng.rand() < 0.002) r.age = String(u.age * 10);                                                            // typo, e.g. 290
+    if (rng.rand() < 0.02) r.country = "";                                                                              // missing
+    raw.push(r);
+    if (rng.rand() < 0.015) raw.push({ ...r });                                                                         // exported twice
+  }
+  const nTest = Math.round(users.length * 0.005);                                                                       // internal test accounts
+  for (let i = 0; i < nTest; i++) {
+    const t = toRaw(users[Math.floor(rng.rand() * users.length)]);
+    Object.assign(t, { user_id: "TEST-" + String(i + 1).padStart(3, "0"), plan: "internal_test", value_90d: "0.00", card_spend_day60: "0" });
+    raw.splice(Math.floor(rng.rand() * raw.length), 0, t);
+  }
+  return raw;
+}
+
+function cleanUsers(raw, trainMonths = 8) {
+  const log = [];
+  const step = (name, fn, count, detail) => log.push({ name, fn, count, detail });
+  const isMissing = (v) => v === "" || v == null;
+
+  // 1. the same user exported twice: keep the first row
+  const seen = new Set(), rows = [];
+  for (const r of raw) if (!seen.has(r.user_id)) { seen.add(r.user_id); rows.push({ ...r }); }
+  step("Remove duplicate rows", "unique by user_id", raw.length - rows.length, "same user exported twice");
+
+  // 2. internal test accounts are not real customers
+  const real = rows.filter((r) => r.plan !== "internal_test");
+  step("Remove test accounts", "filter plan ≠ internal_test", rows.length - real.length, "internal accounts, not customers");
+
+  // 3. one spelling per channel
+  let fixedChannels = 0;
+  for (const r of real) {
+    const c = r.channel.trim().toLowerCase().replace(/[\s-]+/g, "_");
+    if (c !== r.channel) fixedChannels++;
+    r.channel = c;
+  }
+  step("Standardise channel names", "trim · lowercase · spaces → _", fixedChannels, "\"Google Search\" → google_search");
+
+  // 4. amounts stored as text ("€150,00") become numbers; sign errors are corrected
+  let textAmounts = 0, negatives = 0;
+  for (const r of real) {
+    let d = r.first_deposit;
+    if (/[€,]/.test(d)) { d = d.replace("€", "").replace(",", "."); textAmounts++; }
+    d = Number(d);
+    if (d < 0) { d = -d; negatives++; }
+    r.first_deposit = d;
+  }
+  step("Turn text amounts into numbers", "strip € · comma → dot", textAmounts, "\"€150,00\" → 150");
+  step("Fix negative deposits", "absolute value", negatives, "a deposit can't be negative");
+
+  // 5. ages: missing or impossible → median age of the TRAINING months only (no peeking at test data)
+  const validAge = (a) => !isMissing(a) && Number(a) >= 18 && Number(a) <= 100;
+  const trainAges = real.filter((r) => Number(r.signup_month) <= trainMonths && validAge(r.age)).map((r) => Number(r.age)).sort((a, b) => a - b);
+  const medianAge = trainAges[Math.floor(trainAges.length / 2)];
+  let missingAge = 0, badAge = 0;
+  for (const r of real) {
+    if (isMissing(r.age)) { missingAge++; r.age = medianAge; }
+    else if (!validAge(r.age)) { badAge++; r.age = medianAge; }
+    else r.age = Number(r.age);
+  }
+  step("Fill missing ages", `median of training months (${medianAge})`, missingAge, "no age in the export");
+  step("Fix impossible ages", `median of training months (${medianAge})`, badAge, "typos like 290");
+
+  // 6. missing country → "Other"
+  let missingCountry = 0;
+  for (const r of real) if (isMissing(r.country)) { r.country = "Other"; missingCountry++; }
+  step("Fill missing countries", "→ \"Other\"", missingCountry, "no country in the export");
+
+  // 7. final types, same schema as the rest of the pipeline
+  const clean = real.map((r) => ({
+    id: r.user_id, month: Number(r.signup_month), channel: r.channel, country: r.country, device: r.device, plan: r.plan, age: r.age,
+    first_deposit: r.first_deposit, card_activated: Number(r.card_activated), tx_7d: Number(r.tx_7d), salary_iban: Number(r.salary_iban),
+    savings_opened: Number(r.savings_opened), days_to_deposit: Number(r.days_to_deposit), value_90d: Number(r.value_90d),
+    card_spend_day60: Number(r.card_spend_day60), valuable: Number(r.value_90d) >= 20 ? 1 : 0,
+  }));
+  return { clean, log, medianAge };
+}
+
+function toCsv(rows, columns) {
+  const cell = (v) => { const s = String(v ?? ""); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  return [columns.join(",")].concat(rows.map((r) => columns.map((c) => cell(r[c])).join(","))).join("\n");
+}
+
+// ---------- features ----------
+const NUMERIC = ["age", "first_deposit", "card_activated", "tx_7d", "salary_iban", "savings_opened", "days_to_deposit"];
+const CATEGORIES = { channel: CHANNELS, country: COUNTRIES, device: DEVICES, plan: PLANS };
+
+function featureNames(withLeak) {
+  const names = [];
+  for (const [col, values] of Object.entries(CATEGORIES)) values.forEach((v) => names.push(col + "=" + v));
+  return names.concat(NUMERIC, withLeak ? ["card_spend_day60"] : []);
+}
+
+function toRow(u, withLeak) {
+  const row = [];
+  for (const [col, values] of Object.entries(CATEGORIES)) values.forEach((v) => row.push(u[col] === v ? 1 : 0));
+  NUMERIC.forEach((c) => row.push(u[c]));
+  if (withLeak) row.push(u.card_spend_day60);
+  return row;
+}
+
+// Like XGBoost's "hist" method: each feature is cut into at most 32 buckets,
+// and the trees only look at bucket numbers. Much faster, almost no loss.
+function learnBins(rows, maxBins = 32) {
+  const nFeat = rows[0].length;
+  const cuts = [];
+  for (let f = 0; f < nFeat; f++) {
+    const sorted = rows.map((r) => r[f]).sort((a, b) => a - b);
+    const edges = [];
+    for (let q = 1; q < maxBins; q++) {
+      const v = sorted[Math.floor(q / maxBins * (sorted.length - 1))];
+      if (edges.length === 0 || v > edges[edges.length - 1]) edges.push(v);
+    }
+    cuts.push(edges);
+  }
+  return cuts;
+}
+
+function binRows(rows, cuts) {
+  const nFeat = cuts.length, out = new Uint8Array(rows.length * nFeat);
+  rows.forEach((r, i) => {
+    for (let f = 0; f < nFeat; f++) {
+      const edges = cuts[f]; let b = 0;
+      while (b < edges.length && r[f] > edges[b]) b++;
+      out[i * nFeat + f] = b;
+    }
+  });
+  return out;
+}
+
+// ---------- gradient boosting, the XGBoost way ----------
+// Each new tree is fitted to the gradients g and hessians h of the loss.
+// Split gain = 1/2 * [ GL²/(HL+λ) + GR²/(HR+λ) − (GL+GR)²/(HL+HR+λ) ]
+// Leaf weight = −G / (H + λ)
+const LOSSES = {
+  logloss: { grad: (y, f) => { const p = sigmoid(f); return [p - y, Math.max(p * (1 - p), 1e-6)]; } },
+  squared: { grad: (y, f) => [f - y, 1] },
+};
+
+function buildTree(bins, nFeat, nBins, grad, hess, rows, opts, rng) {
+  const { depth, lambda, minChildWeight, colsample } = opts;
+  const nodes = [];
+  const total = (list) => list.reduce((acc, i) => [acc[0] + grad[i], acc[1] + hess[i]], [0, 0]);
+  const [G0, H0] = total(rows);
+  nodes.push({ G: G0, H: H0, weight: -G0 / (H0 + lambda), leaf: true });
+  let frontier = [{ id: 0, rows }];
+
+  for (let d = 0; d < depth; d++) {
+    const next = [];
+    for (const { id, rows: nodeRows } of frontier) {
+      const node = nodes[id];
+      const histG = new Float64Array(nFeat * nBins), histH = new Float64Array(nFeat * nBins);
+      for (const i of nodeRows) {
+        for (let f = 0; f < nFeat; f++) {
+          const k = f * nBins + bins[i * nFeat + f];
+          histG[k] += grad[i]; histH[k] += hess[i];
+        }
+      }
+      const parentScore = node.G * node.G / (node.H + lambda);
+      let best = { gain: 0 };
+      for (let f = 0; f < nFeat; f++) {
+        if (rng.rand() > colsample) continue;
+        let GL = 0, HL = 0;
+        for (let b = 0; b < nBins - 1; b++) {
+          GL += histG[f * nBins + b]; HL += histH[f * nBins + b];
+          const GR = node.G - GL, HR = node.H - HL;
+          if (HL < minChildWeight || HR < minChildWeight) continue;
+          const gain = 0.5 * (GL * GL / (HL + lambda) + GR * GR / (HR + lambda) - parentScore);
+          if (gain > best.gain) best = { gain, feature: f, bin: b, GL, HL, GR, HR };
+        }
+      }
+      if (best.feature === undefined) continue;
+      const leftRows = [], rightRows = [];
+      for (const i of nodeRows) (bins[i * nFeat + best.feature] <= best.bin ? leftRows : rightRows).push(i);
+      const left = nodes.push({ G: best.GL, H: best.HL, weight: -best.GL / (best.HL + lambda), leaf: true }) - 1;
+      const right = nodes.push({ G: best.GR, H: best.HR, weight: -best.GR / (best.HR + lambda), leaf: true }) - 1;
+      Object.assign(node, { leaf: false, feature: best.feature, bin: best.bin, gain: best.gain, left, right });
+      next.push({ id: left, rows: leftRows }, { id: right, rows: rightRows });
+    }
+    frontier = next;
+  }
+  return nodes;
+}
+
+function treeOutput(tree, bins, nFeat, i) {
+  let n = tree[0];
+  while (!n.leaf) n = tree[bins[i * nFeat + n.feature] <= n.bin ? n.left : n.right];
+  return n.weight;
+}
+
+function createBooster(bins, nFeat, nBins, y, opts) {
+  const loss = LOSSES[opts.loss];
+  const n = y.length, rng = makeRng(opts.seed || 7);
+  const mean = y.reduce((a, b) => a + b, 0) / n;
+  const base = opts.loss === "logloss" ? Math.log(mean / (1 - mean)) : mean;
+  const score = new Float64Array(n).fill(base);
+  const grad = new Float64Array(n), hess = new Float64Array(n);
+  const trees = [];
+  return {
+    base, trees, lr: opts.learningRate,
+    addTree() {
+      for (let i = 0; i < n; i++) [grad[i], hess[i]] = loss.grad(y[i], score[i]);
+      const sample = [];
+      for (let i = 0; i < n; i++) if (rng.rand() < opts.subsample) sample.push(i);
+      const tree = buildTree(bins, nFeat, nBins, grad, hess, sample, opts, rng);
+      trees.push(tree);
+      for (let i = 0; i < n; i++) score[i] += opts.learningRate * treeOutput(tree, bins, nFeat, i);
+      return tree;
+    },
+  };
+}
+
+function predictRaw(booster, bins, nFeat, nRows, nTrees = booster.trees.length) {
+  const out = new Float64Array(nRows).fill(booster.base);
+  for (let t = 0; t < nTrees; t++)
+    for (let i = 0; i < nRows; i++) out[i] += booster.lr * treeOutput(booster.trees[t], bins, nFeat, i);
+  return out;
+}
+
+// Why did the model give this score? Walk each tree and give every change
+// in node weight to the feature that made the split (the "Saabas" method).
+function explainRow(booster, binsRow, nFeat) {
+  const contrib = new Float64Array(nFeat);
+  for (const tree of booster.trees) {
+    let n = tree[0];
+    while (!n.leaf) {
+      const child = tree[binsRow[n.feature] <= n.bin ? n.left : n.right];
+      contrib[n.feature] += booster.lr * (child.weight - n.weight);
+      n = child;
+    }
+  }
+  return contrib;
+}
+
+function gainImportance(booster, nFeat) {
+  const imp = new Float64Array(nFeat);
+  for (const tree of booster.trees) for (const n of tree) if (!n.leaf) imp[n.feature] += n.gain;
+  return imp;
+}
+
+// ---------- metrics ----------
+function ranks(values) {
+  const idx = Array.from(values, (_, i) => i).sort((a, b) => values[a] - values[b]);
+  const r = new Float64Array(values.length);
+  for (let i = 0; i < idx.length;) {
+    let j = i;
+    while (j + 1 < idx.length && values[idx[j + 1]] === values[idx[i]]) j++;
+    for (let k = i; k <= j; k++) r[idx[k]] = (i + j) / 2 + 1;
+    i = j + 1;
+  }
+  return r;
+}
+
+// AUC: the chance that a random valuable user gets a higher score than a random non-valuable one
+function auc(labels, scores) {
+  const r = ranks(scores);
+  let pos = 0, sumPos = 0;
+  labels.forEach((y, i) => { if (y) { pos++; sumPos += r[i]; } });
+  const neg = labels.length - pos;
+  return (sumPos - pos * (pos + 1) / 2) / (pos * neg);
+}
+
+// Spearman: correlation of the rankings, ignores the euro amounts
+function spearman(a, b) {
+  const ra = ranks(a), rb = ranks(b), n = ra.length;
+  const m = (n + 1) / 2;
+  let num = 0, da = 0, db = 0;
+  for (let i = 0; i < n; i++) { num += (ra[i] - m) * (rb[i] - m); da += (ra[i] - m) ** 2; db += (rb[i] - m) ** 2; }
+  return num / Math.sqrt(da * db);
+}
+
+// PSI: how much a distribution moved. < 0.1 stable · 0.1–0.25 watch · > 0.25 investigate
+function psi(expectedShares, actualShares) {
+  let total = 0;
+  for (let i = 0; i < expectedShares.length; i++) {
+    const e = expectedShares[i] + 1e-6, a = actualShares[i] + 1e-6;
+    total += (a - e) * Math.log(a / e);
+  }
+  return total;
+}
+
+function decileShares(reference, values, k = 10) {
+  const sorted = Array.from(reference).sort((a, b) => a - b);
+  const edges = []; for (let q = 1; q < k; q++) edges.push(sorted[Math.floor(q / k * (sorted.length - 1))]);
+  const counts = new Array(k).fill(0);
+  for (const v of values) { let b = 0; while (b < edges.length && v > edges[b]) b++; counts[b]++; }
+  return counts.map((c) => c / values.length);
+}
+
+
+</script>
+<script>
+const FILES = {"README.md": "# pLTV side project, Joseph Sbeiti\n\nThis project predicts the 90-day value of new users from their first 7 days of activity. The data is simulated, so the numbers show the method, not real results. The problems in the raw export (duplicates, typos, missing values) were added on purpose to show the cleaning step.\n\n## Run it (about 1 minute)\n\nYou need Python 3.10 or newer.\n\n```bash\npip install -r requirements.txt\npython pltv_model.py        # trains both models, about 15 s\npython predict_example.py   # scores 2 new users with the saved models\n```\n\n## What you should see\n\n```\nCleaning: 53,048 raw rows -> 52,000 clean users\n  Remove duplicate rows               788\n  Remove test accounts                260\n  Standardise channel names         4,077\n  Turn text amounts into numbers    1,511\n  Fix negative deposits                86\n  Fill missing ages                 1,547\n  Fix impossible ages                 111\n  Fill missing countries            1,034\nTest users (months 10-12): 12,000\nAUC       baseline 0.68 -> model 0.81   (target 0.75)\nSpearman  baseline 0.32 -> model 0.56   (target 0.50)\nWith the day-60 leak: AUC 0.99, Spearman 0.95  (too good = leak)\nTop 10% predicted users bring 31% of the value\nPSI channel mix in month 13: 0.24\nSaved: charts/, results.json, both models, raw_users_export.csv, clean_users.csv\n\nreferral  pro   -> 67% valuable, about EUR 57 in 90 days\nsocial    free  -> 1% valuable, about EUR 0 in 90 days\n```\n\nThese results were tested in a clean environment with numpy 2.5, pandas 3.0, scikit-learn 1.9 and xgboost 3.4. With other versions, the scores can move by about 0.01.\n\nThe web page runs my own JavaScript version of the same algorithm, so its scores differ slightly: AUC 0.80 and Spearman 0.55 instead of 0.81 and 0.56.\n\n## Files\n\n- `pltv_model.py`: the full pipeline: simulated data, a messy raw export and its cleaning, time split, baseline, two XGBoost models, leak test, calibration, SHAP, deciles and PSI monitoring. It also saves `raw_users_export.csv` (before cleaning) and `clean_users.csv` (after cleaning).\n- `predict_example.py`: loads the saved models and scores new users. Edit the two example users to try your own.\n- `requirements.txt`: the libraries needed\n", "requirements.txt": "numpy>=1.24\npandas>=2.0\nscipy>=1.10\nscikit-learn>=1.3\nxgboost>=2.0\nmatplotlib>=3.7\n", "pltv_model.py": "# pLTV side project - Joseph Sbeiti, 2026\n# Predict the 90-day value of new users from their first 7 days.\n# Data is simulated. Steps: data -> raw export + cleaning -> baseline -> 2 XGBoost models -> leak test\n# -> SHAP -> deciles / channels -> PSI monitoring on a new month.\n# Run: python3 pltv_model.py  (about 30 s; saves charts, results and both models)\nimport json, os\nimport numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\nfrom scipy.stats import spearmanr\nfrom sklearn.metrics import roc_auc_score\nfrom xgboost import XGBClassifier, XGBRegressor\n\nrng = np.random.default_rng(42)\nOUT = os.path.dirname(os.path.abspath(__file__))\nCH = os.path.join(OUT, \"charts\"); os.makedirs(CH, exist_ok=True)\nGREEN, GREY, RED = \"#0b5e3c\", \"#9aa39d\", \"#c0392b\"\n\n# ---------------------------------------------------------------- 1. data\ndef simulate(n, start_month, months, campaign_shift=False):\n    channels = [\"google_search\", \"google_pmax\", \"social\", \"referral\", \"organic\", \"app_store\"]\n    ch_p = np.array([.28, .17, .20, .10, .15, .10])\n    if campaign_shift:                       # a big social campaign this month\n        ch_p = np.array([.18, .12, .42, .08, .12, .08])\n    ch_quality = dict(google_search=.25, google_pmax=-.10, social=-.35, referral=.45, organic=.20, app_store=0.)\n    countries = [\"NL\", \"DE\", \"FR\", \"IT\", \"ES\", \"BE\", \"Other\"]\n    co_quality = dict(NL=.30, DE=.15, FR=.05, IT=-.05, ES=-.10, BE=.10, Other=-.20)\n    plans = [\"free\", \"core\", \"pro\", \"elite\"]\n    plan_quality = dict(free=-.6, core=0., pro=.5, elite=1.)\n\n    d = pd.DataFrame({\n        \"signup_month\": rng.integers(start_month, start_month + months, n),\n        \"channel\": rng.choice(channels, n, p=ch_p),\n        \"country\": rng.choice(countries, n, p=[.30, .18, .16, .12, .10, .06, .08]),\n        \"device\": rng.choice([\"ios\", \"android\"], n, p=[.55, .45]),\n        \"plan\": rng.choice(plans, n, p=[.45, .30, .17, .08]),\n        \"age\": np.clip(rng.normal(32, 9, n), 18, 75).round(),\n    })\n    # hidden intent = what really drives value (the model never sees it)\n    intent = (d.channel.map(ch_quality) + d.country.map(co_quality) + d.plan.map(plan_quality)\n              + .15 * (d.device == \"ios\") + .01 * (d.age - 32) + rng.normal(0, 1, n))\n    # first 7 days: noisy signals of that intent\n    d[\"first_deposit_eur\"] = np.where(rng.random(n) < 1 / (1 + np.exp(-(intent + .3))),\n                                      np.round(np.exp(5 + .6 * intent + rng.normal(0, 1, n)), 2), 0.)\n    d[\"card_activated\"] = (rng.random(n) < 1 / (1 + np.exp(-(intent + .2) * 1.2))).astype(int)\n    d[\"tx_count_7d\"] = rng.poisson(np.exp(.9 + .5 * intent).clip(0, 40))\n    d[\"salary_iban_set\"] = (rng.random(n) < 1 / (1 + np.exp(-(intent - 1.2) * 1.5))).astype(int)\n    d[\"savings_opened\"] = (rng.random(n) < 1 / (1 + np.exp(-(intent - .5)))).astype(int)\n    d[\"days_to_first_deposit\"] = np.where(d.first_deposit_eur > 0, rng.integers(0, 8, n), 8)\n    # target: revenue over 90 days, lots of zeros + long tail\n    active = rng.random(n) < 1 / (1 + np.exp(-(intent + .1) * 1.4))\n    value = np.where(active, np.exp(2.3 + .55 * intent + rng.normal(0, .8, n)), 0.)\n    d[\"value_90d\"] = value.round(2)\n    # leak on purpose: day-60 spend, not known on day 7\n    d[\"card_spend_day60\"] = np.where(active, value * rng.uniform(3, 6, n), 0.).round(2)\n    return d\n\n# ---------------------------------------------------------------- 2. raw export + cleaning\n# Real exports are messy. I add typical problems on purpose, then clean them,\n# so the model only ever trains on clean data.\nCHANNEL_VARIANTS = dict(google_search=[\"Google Search\", \"google-search\", \"GOOGLE_SEARCH \"], google_pmax=[\"Google PMax\", \"google pmax\"],\n                        social=[\"Social\", \"social \"], referral=[\"Referral\", \"REFERRAL\"], organic=[\"Organic\", \" organic\"],\n                        app_store=[\"App Store\", \"app-store\"])\n\ndef make_raw_export(users, seed=7):\n    r = np.random.default_rng(seed)\n    raw = users.astype(str)\n    n = len(raw)\n    has_dep = users.first_deposit_eur > 0\n    typo = r.random(n) < .08                                   # labels typed differently\n    raw.loc[typo, \"channel\"] = [r.choice(CHANNEL_VARIANTS[c]) for c in users.channel[typo]]\n    as_text = has_dep & (r.random(n) < .05)                    # \"\u20ac150,00\" stored as text\n    raw.loc[as_text, \"first_deposit_eur\"] = users.first_deposit_eur[as_text].map(lambda v: \"\u20ac\" + f\"{v:.2f}\".replace(\".\", \",\"))\n    neg = has_dep & (r.random(n) < .003)                       # sign error in the export\n    raw.loc[neg, \"first_deposit_eur\"] = \"-\" + users.first_deposit_eur[neg].astype(str)\n    no_age = r.random(n) < .03\n    raw.loc[no_age, \"age\"] = \"\"\n    bad_age = ~no_age & (r.random(n) < .002)                   # typo, e.g. 290\n    raw.loc[bad_age, \"age\"] = (users.age[bad_age] * 10).astype(int).astype(str)\n    raw.loc[r.random(n) < .02, \"country\"] = \"\"\n    dupes = raw[r.random(n) < .015]                            # exported twice\n    tests = raw.sample(round(n * .005), random_state=seed).copy()   # internal test accounts\n    tests[\"user_id\"] = [f\"TEST-{i + 1:03d}\" for i in range(len(tests))]\n    tests[\"plan\"], tests[\"value_90d\"] = \"internal_test\", \"0.0\"\n    return pd.concat([raw, dupes, tests]).sample(frac=1, random_state=seed).reset_index(drop=True)\n\ndef clean_users(raw, train_months=8):\n    log = []\n    df = raw.drop_duplicates(\"user_id\")\n    log.append((\"Remove duplicate rows\", len(raw) - len(df)))\n    before = len(df); df = df[df.plan != \"internal_test\"].copy()\n    log.append((\"Remove test accounts\", before - len(df)))\n    std = df.channel.str.strip().str.lower().str.replace(r\"[\\s-]+\", \"_\", regex=True)\n    log.append((\"Standardise channel names\", int((std != df.channel).sum()))); df[\"channel\"] = std\n    is_text = df.first_deposit_eur.str.contains(\"[\u20ac,]\")\n    dep = pd.to_numeric(df.first_deposit_eur.str.replace(\"\u20ac\", \"\").str.replace(\",\", \".\"))\n    log.append((\"Turn text amounts into numbers\", int(is_text.sum())))\n    log.append((\"Fix negative deposits\", int((dep < 0).sum()))); df[\"first_deposit_eur\"] = dep.abs()\n    age = pd.to_numeric(df.age, errors=\"coerce\")\n    valid = age.between(18, 100)\n    median_age = age[valid & (df.signup_month.astype(int) <= train_months)].median()   # training months only\n    log.append((\"Fill missing ages\", int(age.isna().sum())))\n    log.append((\"Fix impossible ages\", int((age.notna() & ~valid).sum())))\n    df[\"age\"] = age.where(valid, median_age)\n    log.append((\"Fill missing countries\", int((df.country == \"\").sum()))); df.loc[df.country == \"\", \"country\"] = \"Other\"\n    for col in [\"signup_month\", \"card_activated\", \"tx_count_7d\", \"salary_iban_set\", \"savings_opened\", \"days_to_first_deposit\"]:\n        df[col] = df[col].astype(int)\n    for col in [\"value_90d\", \"card_spend_day60\"]:\n        df[col] = df[col].astype(float)\n    return df.reset_index(drop=True), log\n\nusers = pd.concat([simulate(40_000, 1, 9), simulate(12_000, 10, 3)], ignore_index=True)\nusers.insert(0, \"user_id\", [f\"U{i + 1:05d}\" for i in range(len(users))])\nraw_export = make_raw_export(users)\nclean, cleaning_log = clean_users(raw_export)\nraw_export.to_csv(os.path.join(OUT, \"raw_users_export.csv\"), index=False)\nclean.to_csv(os.path.join(OUT, \"clean_users.csv\"), index=False)\n\ntrain_raw = clean[clean.signup_month <= 9].reset_index(drop=True)   # months 1-9: training\ntest_raw = clean[clean.signup_month >= 10].reset_index(drop=True)   # months 10-12: test (future)\nnew_month = simulate(5_000, 13, 1, campaign_shift=True)              # month 13: monitoring\n\nVALUABLE = 20.0   # valuable = at least 20 EUR in 90 days\nfor df in (train_raw, test_raw, new_month):\n    df[\"valuable\"] = (df.value_90d >= VALUABLE).astype(int)\n\nCAT = [\"channel\", \"country\", \"device\", \"plan\"]\nNUM = [\"age\", \"first_deposit_eur\", \"card_activated\", \"tx_count_7d\", \"salary_iban_set\",\n       \"savings_opened\", \"days_to_first_deposit\"]\n\ndef featurize(df, cols):\n    X = pd.get_dummies(df[CAT], dtype=int)\n    X = pd.concat([X, df[cols]], axis=1)\n    return X\n\nXtr, Xte = featurize(train_raw, NUM), featurize(test_raw, NUM)\nXte = Xte.reindex(columns=Xtr.columns, fill_value=0)\nytr_b, yte_b = train_raw.valuable, test_raw.valuable\nytr_v, yte_v = np.log1p(train_raw.value_90d), test_raw.value_90d\n\n# ---------------------------------------------------------------- 3. baseline\nseg = train_raw.groupby([\"channel\", \"plan\"]).value_90d.mean()\nbase_pred = test_raw.set_index([\"channel\", \"plan\"]).index.map(seg).fillna(train_raw.value_90d.mean())\nbase_rate = train_raw.groupby([\"channel\", \"plan\"]).valuable.mean()\nbase_prob = test_raw.set_index([\"channel\", \"plan\"]).index.map(base_rate).fillna(ytr_b.mean())\nbaseline = dict(auc=roc_auc_score(yte_b, base_prob), spearman=spearmanr(base_pred, yte_v).correlation)\n\n# ---------------------------------------------------------------- 4-5. models\nparams = dict(n_estimators=400, max_depth=4, learning_rate=.05, subsample=.8,\n              colsample_bytree=.8, random_state=42)\nclf = XGBClassifier(**params, eval_metric=\"auc\").fit(Xtr, ytr_b)\nreg = XGBRegressor(**params).fit(Xtr, ytr_v)\np_valuable = clf.predict_proba(Xte)[:, 1]\npred_value_raw = np.expm1(reg.predict(Xte))\n# log model predicts the \"typical\" user -> euros too low on average.\n# Google needs euros, so rescale with one factor from train data (ranking unchanged)\ncalib = float(train_raw.value_90d.mean() / np.expm1(reg.predict(Xtr)).mean())\npred_value = pred_value_raw * calib\nmodel = dict(auc=roc_auc_score(yte_b, p_valuable), spearman=spearmanr(pred_value, yte_v).correlation)\naccuracy = float(((p_valuable >= .5) == yte_b).mean())\n\n# ---------------------------------------------------------------- 6. leakage check\nXtr_l, Xte_l = featurize(train_raw, NUM + [\"card_spend_day60\"]), featurize(test_raw, NUM + [\"card_spend_day60\"])\nXte_l = Xte_l.reindex(columns=Xtr_l.columns, fill_value=0)\nclf_l = XGBClassifier(**params).fit(Xtr_l, ytr_b)\nreg_l = XGBRegressor(**params).fit(Xtr_l, ytr_v)\nleaky = dict(auc=roc_auc_score(yte_b, clf_l.predict_proba(Xte_l)[:, 1]),\n             spearman=spearmanr(np.expm1(reg_l.predict(Xte_l)), yte_v).correlation)\n\n# ---------------------------------------------------------------- 7. explain (SHAP)\nimport xgboost as xgb\ncontrib = reg.get_booster().predict(xgb.DMatrix(Xte), pred_contribs=True)[:, :-1]\nshap_imp = pd.Series(np.abs(contrib).mean(0), index=Xte.columns).sort_values(ascending=False)\n# sum the one-hot columns back into one feature\ngrouped = shap_imp.groupby(lambda c: next((g for g in CAT if c.startswith(g + \"_\")), c)).sum().sort_values()\n\n# ---------------------------------------------------------------- 8. business view\nt = test_raw.assign(pred=pred_value)\nt[\"decile\"] = pd.qcut(t.pred.rank(method=\"first\"), 10, labels=False)  # 0 = lowest\ndec = t.groupby(\"decile\").value_90d.agg([\"mean\", \"sum\"])\ntop10_share = float(dec[\"sum\"].iloc[-1] / dec[\"sum\"].sum())\ntop30_share = float(dec[\"sum\"].iloc[-3:].sum() / dec[\"sum\"].sum())\nt[\"pred_raw\"] = pred_value_raw\nchan = t.groupby(\"channel\").agg(uncalibrated=(\"pred_raw\", \"mean\"), predicted=(\"pred\", \"mean\"),\n                                actual=(\"value_90d\", \"mean\"), users=(\"pred\", \"size\")).sort_values(\"predicted\", ascending=False)\n\n# ---------------------------------------------------------------- 9. monitoring (PSI)\ndef psi(expected, actual, bins=10):\n    # <0.1 stable, 0.1-0.25 watch, >0.25 investigate\n    qs = np.unique(np.quantile(expected, np.linspace(0, 1, bins + 1)))\n    e = np.histogram(expected, qs)[0] / len(expected) + 1e-6\n    a = np.histogram(np.clip(actual, qs[0], qs[-1]), qs)[0] / len(actual) + 1e-6\n    return float(np.sum((a - e) * np.log(a / e)))\n\nXnew = featurize(new_month, NUM).reindex(columns=Xtr.columns, fill_value=0)\npred_train = clf.predict_proba(Xtr)[:, 1]\npred_new = clf.predict_proba(Xnew)[:, 1]\nshare = lambda df: df.channel.value_counts(normalize=True)\npsi_channel = float(np.sum((share(new_month) - share(train_raw)) * np.log(share(new_month) / share(train_raw))))\nmonitor = dict(psi_predictions=psi(pred_train, pred_new), psi_channel_mix=psi_channel,\n               psi_first_deposit=psi(train_raw.first_deposit_eur, new_month.first_deposit_eur),\n               auc_new_month=roc_auc_score(new_month.valuable, pred_new))\n\n# ---------------------------------------------------------------- charts\nplt.rcParams.update({\"font.size\": 11, \"axes.spines.top\": False, \"axes.spines.right\": False})\n\nfig, ax = plt.subplots(figsize=(7, 3.6))\nax.hist(train_raw.value_90d[train_raw.value_90d > 0], bins=80, color=GREEN)\nax.set_xlim(0, 200); ax.set_xlabel(\"90-day value per user (EUR, users with value > 0)\"); ax.set_ylabel(\"Users\")\nax.set_title(f\"Value is skewed: {100*(train_raw.value_90d==0).mean():.0f}% of users bring EUR 0\", loc=\"left\")\nfig.tight_layout(); fig.savefig(f\"{CH}/1_value_distribution.png\", dpi=150); plt.close()\n\nfig, axes = plt.subplots(1, 2, figsize=(8, 3.4))\nfor ax, key, target, title in [(axes[0], \"auc\", .75, \"AUC (binary model)\"), (axes[1], \"spearman\", .50, \"Spearman (value model)\")]:\n    vals = [baseline[key], model[key], leaky[key]]\n    bars = ax.bar([\"Baseline\", \"XGBoost\", \"With leak\"], vals, color=[GREY, GREEN, RED])\n    ax.axhline(target, ls=\"--\", c=\"black\", lw=1); ax.text(2.45, target, f\"target {target}\", va=\"bottom\", ha=\"right\", fontsize=9)\n    for b, v in zip(bars, vals): ax.text(b.get_x() + b.get_width() / 2, v + .01, f\"{v:.2f}\", ha=\"center\")\n    ax.set_ylim(0, 1.08); ax.set_title(title, loc=\"left\")\nfig.tight_layout(); fig.savefig(f\"{CH}/2_scores.png\", dpi=150); plt.close()\n\nfig, ax = plt.subplots(figsize=(7, 3.8))\nax.barh(grouped.index, grouped.values, color=GREEN)\nax.set_xlabel(\"Mean |SHAP value| (impact on predicted log-value)\")\nax.set_title(\"What drives the prediction\", loc=\"left\")\nfig.tight_layout(); fig.savefig(f\"{CH}/3_shap_importance.png\", dpi=150); plt.close()\n\nfig, ax = plt.subplots(figsize=(7, 3.4))\nax.bar(range(1, 11), dec[\"mean\"].values, color=[GREY] * 7 + [GREEN] * 3)\nax.set_xticks(range(1, 11)); ax.set_xlabel(\"Users grouped by predicted value (1 = lowest 10%, 10 = top 10%)\")\nax.set_ylabel(\"Actual avg 90-day value (EUR)\")\nax.set_title(f\"Top 10% predicted users bring {100*top10_share:.0f}% of all value\", loc=\"left\")\nfig.tight_layout(); fig.savefig(f\"{CH}/4_lift_deciles.png\", dpi=150); plt.close()\n\nfig, ax = plt.subplots(figsize=(7, 3.4))\nx = np.arange(len(chan)); w = .27\nax.bar(x - w, chan.uncalibrated, w, label=\"Predicted, before calibration\", color=\"#cfe3d8\")\nax.bar(x, chan.predicted, w, label=\"Predicted, calibrated\", color=GREEN)\nax.bar(x + w, chan.actual, w, label=\"Actual\", color=GREY)\nax.set_xticks(x); ax.set_xticklabels(chan.index, rotation=20, ha=\"right\"); ax.set_ylabel(\"Avg 90-day value (EUR)\")\nax.set_title(\"Value per channel: what Google Ads would be told\", loc=\"left\"); ax.legend(frameon=False)\nfig.tight_layout(); fig.savefig(f\"{CH}/5_channels.png\", dpi=150); plt.close()\n\n# ---------------------------------------------------------------- save results\nres = dict(calibration_factor=calib, n_train=len(train_raw), n_test=len(test_raw), share_zero=float((train_raw.value_90d == 0).mean()),\n           share_valuable=float(train_raw.valuable.mean()), baseline=baseline, model=model, leaky=leaky,\n           accuracy=accuracy, top10_share=top10_share, top30_share=top30_share,\n           shap_top=grouped.sort_values(ascending=False).round(3).to_dict(),\n           channels=chan.round(2).reset_index().to_dict(\"records\"), monitor=monitor)\njson.dump(res, open(os.path.join(OUT, \"results.json\"), \"w\"), indent=2, default=float)\n\n# save both models so they can be reused without retraining\nclf.save_model(os.path.join(OUT, \"valuable_model.json\"))\nreg.save_model(os.path.join(OUT, \"value_model.json\"))\n\nprint(f\"Cleaning: {len(raw_export):,} raw rows -> {len(clean):,} clean users\")\nfor name, count in cleaning_log:\n    print(f\"  {name:32s} {count:>6,}\")\nprint(f\"Test users (months 10-12): {len(test_raw):,}\")\nprint(f\"AUC       baseline {baseline['auc']:.2f} -> model {model['auc']:.2f}   (target 0.75)\")\nprint(f\"Spearman  baseline {baseline['spearman']:.2f} -> model {model['spearman']:.2f}   (target 0.50)\")\nprint(f\"With the day-60 leak: AUC {leaky['auc']:.2f}, Spearman {leaky['spearman']:.2f}  (too good = leak)\")\nprint(f\"Top 10% predicted users bring {100*top10_share:.0f}% of the value\")\nprint(f\"PSI channel mix in month 13: {monitor['psi_channel_mix']:.2f}\")\nprint(\"Saved: charts/, results.json, both models, raw_users_export.csv, clean_users.csv\")\n", "predict_example.py": "# Score new users with the saved models (run pltv_model.py once first).\nimport json\nimport numpy as np\nimport pandas as pd\nfrom xgboost import XGBClassifier, XGBRegressor\n\nCALIBRATION = json.load(open(\"results.json\"))[\"calibration_factor\"]   # learned during training\n\nclf = XGBClassifier(); clf.load_model(\"valuable_model.json\")\nreg = XGBRegressor(); reg.load_model(\"value_model.json\")\ncolumns = clf.get_booster().feature_names\n\nnew_users = pd.DataFrame([\n    dict(channel=\"referral\", country=\"NL\", device=\"ios\", plan=\"pro\", age=31, first_deposit_eur=400,\n         card_activated=1, tx_count_7d=9, salary_iban_set=1, savings_opened=1, days_to_first_deposit=1),\n    dict(channel=\"social\", country=\"ES\", device=\"android\", plan=\"free\", age=24, first_deposit_eur=0,\n         card_activated=0, tx_count_7d=0, salary_iban_set=0, savings_opened=0, days_to_first_deposit=8),\n])\n\nX = pd.get_dummies(new_users, columns=[\"channel\", \"country\", \"device\", \"plan\"], dtype=int)\nX = X.reindex(columns=columns, fill_value=0)   # same columns, same order as training\n\np_valuable = clf.predict_proba(X)[:, 1]\nvalue_eur = np.expm1(reg.predict(X)) * CALIBRATION\nfor i, row in new_users.iterrows():\n    print(f\"{row.channel:9s} {row.plan:5s} -> {100*p_valuable[i]:.0f}% valuable, about EUR {value_eur[i]:.0f} in 90 days\")\n"};
+// ================= page logic =================
+const $ = (id) => document.getElementById(id);
+const C = { ink: "#f3f4f6", soft: "#a1a7b3", mute: "#6b7280", line: "#2a2f39", card2: "#1d2129",
+  r1: "#ff4d4d", r2: "#ff8a1f", r3: "#ffcc29", r4: "#2ecc71", r5: "#1ea7ff", r6: "#8b5cf6" };
+const RAINBOW = [C.r1, C.r2, C.r3, C.r4, C.r5, C.r6];
+const f2 = (x) => x.toFixed(2), pct = (x) => Math.round(100 * x) + "%", eur = (x) => "€" + Math.round(x);
+const LABELS = { channel: "channel", country: "country", device: "device", plan: "plan", age: "age", first_deposit: "first deposit",
+  card_activated: "card activated", tx_7d: "transactions week 1", salary_iban: "salary IBAN", savings_opened: "savings opened", days_to_deposit: "days to deposit" };
+const groupOf = (name) => name.split("=")[0];
+const S = { ready: false };
+const tick = () => new Promise((r) => setTimeout(r, 0));
+
+// ---------- chapter numbers ----------
+$("method").querySelector(".kicker").lastChild.before("00 · ");   // the method is the intro, not a chapter
+document.querySelectorAll(".ch:not(#why):not(#method) .kicker").forEach((k, i) => k.lastChild.before(String(i + 1).padStart(2, "0") + " · "));
+
+// each method step says which chapter it opens
+document.querySelectorAll(".method a").forEach((a) => {
+  const k = document.querySelector(a.getAttribute("href") + " .kicker");
+  const to = document.createElement("span"); to.className = "to"; to.textContent = "See chapter " + k.textContent.trim() + " →";
+  a.querySelector("div").appendChild(to);
+});
+
+// ---------- scroll: progress bar, reveal, side dots ----------
+const sections = [...document.querySelectorAll("[data-name]")];
+$("dots").innerHTML = sections.map((s) => `<a href="#${s.id}"><span>${s.dataset.name}</span></a>`).join("");
+const dotLinks = [...$("dots").children];
+addEventListener("scroll", () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $("progress").style.width = (100 * scrollY / Math.max(1, max)) + "%";
+  let current = 0;
+  sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.45) current = i; });
+  dotLinks.forEach((a, i) => a.classList.toggle("on", i === current));
+}, { passive: true });
+const revealer = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add("in"); revealer.unobserve(e.target); }
+}), { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach((el) => revealer.observe(el));
+
+// ---------- charts (canvas, animated the first time they appear) ----------
+const charts = {};
+const chartSeen = new IntersectionObserver((entries) => entries.forEach((e) => {
+  const c = charts[e.target.id];
+  if (e.isIntersecting && c && !c.seen) { c.seen = true; animate(e.target.id); }
+}), { threshold: 0.3 });
+function animate(id) {
+  const start = performance.now();
+  const step = (now) => { const t = Math.min(1, (now - start) / 800); charts[id].fn(1 - Math.pow(1 - t, 3)); if (t < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function draw(id, fn, animated = true) {
+  const known = charts[id];
+  charts[id] = { fn, seen: known ? known.seen : !animated };
+  if (!known && animated) chartSeen.observe($(id));
+  fn(charts[id].seen ? 1 : 0);
+}
+addEventListener("resize", () => Object.values(charts).forEach((c) => c.fn(1)));
+
+function canvasCtx(id) {
+  const cv = $(id), dpr = devicePixelRatio || 1, w = cv.clientWidth;
+  if (!cv.dataset.h) cv.dataset.h = cv.getAttribute("height");   // remember the CSS height once: setting cv.height below changes the attribute
+  const h = +cv.dataset.h;
+  cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + "px";
+  const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
+  ctx.font = "12px Inter,-apple-system,Segoe UI,Roboto,sans-serif"; ctx.textBaseline = "middle";
+  return { ctx, w, h };
+}
+function heading(ctx, text) { ctx.fillStyle = C.ink; ctx.font = "600 13px Inter,-apple-system,Segoe UI,sans-serif"; ctx.textAlign = "left"; ctx.fillText(text, 0, 10); ctx.font = "12px Inter,-apple-system,Segoe UI,sans-serif"; }
+function legend(ctx, items, y) {
+  let x = 0; ctx.textAlign = "left";
+  for (const it of items) { ctx.fillStyle = it.color; ctx.beginPath(); ctx.arc(x + 5, y, 4.5, 0, 7); ctx.fill(); ctx.fillStyle = C.soft; ctx.fillText(it.name, x + 14, y); x += 26 + ctx.measureText(it.name).width; }
+}
+function roundBar(ctx, x, y, w, h, r) { r = Math.min(r, w / 2, h); ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r); ctx.lineTo(x + w, y + h); ctx.fill(); }
+
+function barChart(id, { title, labels, series, yMax, format = f2, rotate = false }) {
+  draw(id, (t) => {
+    const { ctx, w, h } = canvasCtx(id);
+    const top = series.length > 1 ? 56 : 36, bottom = rotate ? 52 : 26, left = 34;
+    const ph = h - top - bottom, pw = w - left;
+    heading(ctx, title); if (series.length > 1) legend(ctx, series, 32);
+    ctx.textAlign = "right";
+    for (let k = 0; k <= 4; k++) { const y = top + ph - ph * k / 4; ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(w, y); ctx.stroke(); ctx.fillStyle = C.mute; ctx.fillText(format(yMax * k / 4), left - 6, y); }
+    const gw = pw / labels.length, bw = Math.min(40, gw * 0.78 / series.length);
+    labels.forEach((lab, i) => {
+      const gx = left + gw * i + (gw - bw * series.length) / 2;
+      series.forEach((s, j) => {
+        const v = s.values[i]; if (v == null) return;
+        const bh = t * ph * Math.min(v, yMax) / yMax;
+        ctx.fillStyle = (s.colors && s.colors[i]) || s.color; roundBar(ctx, gx + j * bw + 2, top + ph - bh, bw - 4, bh, 5);
+      });
+      ctx.fillStyle = C.soft; ctx.save(); ctx.translate(left + gw * i + gw / 2, top + ph + 13);
+      if (rotate) { ctx.rotate(-0.45); ctx.textAlign = "right"; } else ctx.textAlign = "center";
+      ctx.fillText(lab, 0, 0); ctx.restore();
+    });
+  });
+}
+
+function hbarChart(id, { title, labels, values, format = f2, diverging = false }) {
+  draw(id, (t) => {
+    const { ctx, w, h } = canvasCtx(id);
+    const top = 30, rowH = (h - top) / labels.length, labW = Math.min(150, w * 0.36);
+    heading(ctx, title);
+    const maxAbs = Math.max(...values.map(Math.abs), 1e-9);
+    const avail = w - labW - (diverging ? 96 : 52), zero = diverging ? labW + 48 + avail / 2 : labW, span = diverging ? avail / 2 : avail;
+    labels.forEach((lab, i) => {
+      const y = top + rowH * i + rowH / 2, v = values[i], bw = t * span * Math.abs(v) / maxAbs;
+      ctx.fillStyle = C.soft; ctx.textAlign = "right"; ctx.fillText(lab, labW - 10, y);
+      ctx.fillStyle = diverging ? (v >= 0 ? C.r4 : C.r1) : RAINBOW[i % 6];
+      const x = v >= 0 ? zero : zero - bw; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y - rowH * 0.3, Math.max(bw, 1), rowH * 0.6, 4) : ctx.rect(x, y - rowH * 0.3, bw, rowH * 0.6); ctx.fill();
+      ctx.fillStyle = C.ink; ctx.textAlign = v >= 0 ? "left" : "right";
+      if (t === 1) ctx.fillText((diverging && v > 0 ? "+" : "") + format(v), v >= 0 ? zero + bw + 6 : zero - bw - 6, y);
+    });
+    if (diverging) { ctx.strokeStyle = C.mute; ctx.beginPath(); ctx.moveTo(zero, top); ctx.lineTo(zero, h); ctx.stroke(); }
+  });
+}
+
+function lineChart(id, { title, series, xMax, yMin, yMax, marker }) {
+  draw(id, () => {
+    const { ctx, w, h } = canvasCtx(id);
+    const top = 50, bottom = 24, left = 38, ph = h - top - bottom, pw = w - left - 18;
+    heading(ctx, title); legend(ctx, series, 30);
+    const X = (x) => left + pw * x / xMax, Y = (y) => top + ph - ph * (Math.max(yMin, y) - yMin) / (yMax - yMin);
+    ctx.textAlign = "right";
+    for (let k = 0; k <= 4; k++) { const v = yMin + (yMax - yMin) * k / 4; ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(left, Y(v)); ctx.lineTo(w, Y(v)); ctx.stroke(); ctx.fillStyle = C.mute; ctx.fillText(f2(v), left - 6, Y(v)); }
+    ctx.textAlign = "center"; ctx.fillStyle = C.mute;
+    for (let k = 0; k <= 4; k++) ctx.fillText(Math.round(xMax * k / 4), X(xMax * k / 4), h - 8);
+    for (const s of series) {
+      if (!s.points.length) continue;
+      ctx.strokeStyle = s.color; ctx.lineWidth = 2.5; ctx.lineJoin = "round"; ctx.beginPath();
+      s.points.forEach(([x, y], i) => (i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)))); ctx.stroke(); ctx.lineWidth = 1;
+    }
+    if (marker) {
+      ctx.strokeStyle = C.ink; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(X(marker.x), top); ctx.lineTo(X(marker.x), top + ph); ctx.stroke(); ctx.setLineDash([]);
+      const right = marker.x > xMax * 0.65; ctx.fillStyle = C.ink; ctx.textAlign = right ? "right" : "left"; ctx.fillText(marker.label, X(marker.x) + (right ? -6 : 6), top + 8);
+    }
+  }, false);
+}
+
+function countUp(el, to, format, ms = 900) {
+  const start = performance.now();
+  const step = (now) => { const t = Math.min(1, (now - start) / ms); el.textContent = format(to * (1 - Math.pow(1 - t, 3))); if (t < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+// ---------- data ----------
+function prepare(withLeak) {
+  const rows = (list) => list.map((u) => toRow(u, withLeak));
+  const fitRows = rows(S.fit), cuts = learnBins(fitRows);
+  return { cuts, nFeat: cuts.length, nBins: 32, names: featureNames(withLeak),
+    fit: binRows(fitRows, cuts), val: binRows(rows(S.val), cuts), test: binRows(rows(S.test), cuts) };
+}
+
+function loadData() {
+  // 1. simulate users  2. make a messy raw export  3. clean it  4. split by time
+  const rng = makeRng(42);
+  const users = simulateUsers(18000, 1, 9, rng).concat(simulateUsers(6000, 10, 3, rng));
+  users.forEach((u, i) => (u.id = "U" + String(i + 1).padStart(5, "0")));
+  S.raw = makeRawExport(users, makeRng(7));
+  const cleaned = cleanUsers(S.raw);
+  S.clean = cleaned.clean; S.cleanLog = cleaned.log;
+  S.trainAll = S.clean.filter((u) => u.month <= 9);
+  S.fit = S.trainAll.filter((u) => u.month <= 8);
+  S.val = S.trainAll.filter((u) => u.month === 9);
+  S.test = S.clean.filter((u) => u.month >= 10);
+  S.prep = prepare(false);
+  showCleaning(); showInsights();
+
+  const vals = S.trainAll.map((u) => u.value_90d), total = vals.reduce((a, b) => a + b, 0);
+  const sorted = [...vals].sort((a, b) => b - a);
+  const zero = Math.round(100 * vals.filter((v) => v === 0).length / vals.length);
+  const valuable = Math.round(100 * S.trainAll.filter((u) => u.valuable).length / vals.length);
+  $("s-zero").textContent = zero + "%"; $("s-val").textContent = valuable + "%";
+  $("s-mid").textContent = (100 - zero - valuable) + "%";   // the three groups add up to 100%
+  const top5 = pct(sorted.slice(0, Math.round(vals.length * 0.05)).reduce((a, b) => a + b, 0) / total);
+  $("s-top").textContent = `These are simulated numbers, not bunq's. Many sign-ups never really use their account, so a big group at €0 is a realistic pattern, but the exact shares are invented. Training months 1–9; the top 5% of users alone bring ${top5} of the revenue.`;
+
+  const edges = [0, 10, 20, 30, 40, 50, 75, 100, 150];
+  const counts = edges.map((e, i) => vals.filter((v) => v > e && (i === edges.length - 1 || v <= edges[i + 1])).length);
+  barChart("c-hist", { title: "Users by 90-day value (€0 users left out)", labels: edges.map((e, i) => (i === edges.length - 1 ? "150+" : `${e}–${edges[i + 1]}`)),
+    series: [{ name: "users", color: C.r2, colors: edges.map((_, i) => RAINBOW[Math.min(5, Math.floor(i * 6 / edges.length))]), values: counts }],
+    yMax: Math.ceil(Math.max(...counts) / 1000) * 1000, format: (x) => (x >= 1000 ? x / 1000 + "k" : Math.round(x)), rotate: true });
+
+
+}
+
+// ---------- cleaning: before / after ----------
+function showCleaning() {
+  const fixed = S.cleanLog.reduce((n, s) => n + s.count, 0);
+  countUp($("c-raw"), S.raw.length, (x) => Math.round(x).toLocaleString("en"));
+  countUp($("c-fixed"), fixed, (x) => Math.round(x).toLocaleString("en"));
+  countUp($("c-clean"), S.clean.length, (x) => Math.round(x).toLocaleString("en"));
+  $("clean-log").innerHTML = "<tr><th>step</th><th>how</th><th>rows</th><th>why</th></tr>" + S.cleanLog.map((s) =>
+    `<tr><td>${s.name}</td><td>${s.fn}</td><td class="n">${s.count.toLocaleString("en")}</td><td>${s.detail}</td></tr>`).join("");
+
+  // pick one example row for each problem
+  const seen = new Set(), picks = [], want = new Set();
+  const issue = (r, dup) => dup ? "dup" : r.plan === "internal_test" ? "test" : !CHANNELS.includes(r.channel) ? "channel"
+    : /[€,]/.test(r.first_deposit) ? "text" : r.first_deposit.startsWith("-") ? "neg" : r.age === "" ? "age" : (+r.age > 100 || +r.age < 18) ? "badage" : r.country === "" ? "country" : null;
+  for (const r of S.raw) {
+    const dup = seen.has(r.user_id); seen.add(r.user_id);
+    const k = issue(r, dup);
+    if (k && !want.has(k)) { want.add(k); picks.push({ r, k }); }
+    if (want.size === 8) break;
+  }
+  S.baPicks = picks; drawBA();
+}
+const BA_NOTE = { dup: "exported twice → removed", test: "internal test account → removed", channel: "label typed differently → standardised",
+  text: "amount stored as text → number", neg: "wrong sign → fixed", age: "missing age → median", badage: "impossible age → median", country: "missing country → Other" };
+function drawBA() {
+  const after = document.querySelector("#ba-seg .on").dataset.v === "after";
+  const byId = new Map(S.clean.map((u) => [u.id, u]));
+  const cols = [["user_id", "user"], ["channel", "channel"], ["country", "country"], ["age", "age"], ["first_deposit", "deposit"], ["plan", "plan"]];
+  const changed = { channel: "channel", text: "first_deposit", neg: "first_deposit", age: "age", badage: "age", country: "country" };
+  $("ba-table").innerHTML = "<tr>" + cols.map(([, l]) => `<th>${l}</th>`).join("") + "<th>problem</th></tr>" + S.baPicks.map(({ r, k }) => {
+    const removed = k === "dup" || k === "test", c = byId.get(r.user_id);
+    return "<tr>" + cols.map(([key]) => {
+      if (!after) return `<td class="${changed[k] === key ? "bad" : ""}">${r[key] === "" ? "<i>empty</i>" : r[key]}</td>`;
+      if (removed) return `<td class="gone">${r[key] || "—"}</td>`;
+      const v = key === "user_id" ? c.id : c[key];
+      return `<td class="${changed[k] === key ? "fix" : ""}">${v}</td>`;
+    }).join("") + `<td class="hint">${BA_NOTE[k]}</td></tr>`;
+  }).join("");
+  $("ba-hint").textContent = after ? "Green = fixed, crossed out = removed." : "Yellow = the problem in this row. Switch to After to see the fix.";
+}
+document.querySelectorAll("#ba-seg button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("#ba-seg button").forEach((x) => x.classList.toggle("on", x === b)); drawBA();
+}));
+
+// ---------- first insights (training months only) ----------
+function showInsights() {
+  const tr = S.trainAll, mean = (l, f) => l.reduce((a, u) => a + f(u), 0) / l.length;
+  const split = (key) => [tr.filter((u) => u[key] === 1), tr.filter((u) => u[key] === 0)];
+  const [sal1, sal0] = split("salary_iban"), [card1, card0] = split("card_activated");
+  const active = tr.filter((u) => u.tx_7d >= 5), quiet = tr.filter((u) => u.tx_7d <= 1);
+  const cards = [
+    [(mean(sal1, (u) => u.value_90d) / mean(sal0, (u) => u.value_90d)).toFixed(1) + "×", "more value when the salary IBAN is set up in week 1"],
+    [pct(mean(card1, (u) => u.valuable)) + " vs " + pct(mean(card0, (u) => u.valuable)), "valuable rate with vs without the card activated"],
+    [(mean(active, (u) => u.value_90d) / mean(quiet, (u) => u.value_90d)).toFixed(1) + "×", "more value for 5+ payments in week 1 vs 0–1"],
+  ];
+  $("insight-cards").innerHTML = cards.map(([v, t]) => `<div class="stat"><div class="bigstat" style="font-size:2.4rem">${v}</div><span>${t}</span></div>`).join("");
+  const rows = CHANNELS.map((c) => { const l = tr.filter((u) => u.channel === c); return [c, mean(l, (u) => u.valuable)]; }).sort((a, b) => b[1] - a[1]);
+  barChart("c-ins", { title: "Share of valuable users (€20+) by channel, training months", labels: rows.map(([c]) => c.replace("_", " ")),
+    series: [{ name: "valuable", color: C.r4, colors: rows.map((_, i) => RAINBOW[i]), values: rows.map(([, v]) => v) }],
+    yMax: Math.ceil(Math.max(...rows.map(([, v]) => v)) * 5) / 5, format: pct, rotate: true });
+}
+
+// ---------- CSV downloads ----------
+async function saveFile(filename, data, btn) {
+  const label = btn.textContent;
+  if (!downloader) { blobSave(filename, data); return; }
+  try { await downloader.save({ filename, data }); btn.textContent = "Saved ✓"; } catch { btn.textContent = "Download declined"; }
+  setTimeout(() => (btn.textContent = label), 1800);
+}
+function blobSave(filename, data) {
+  const url = URL.createObjectURL(new Blob([data], { type: "text/plain" }));
+  const a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+document.querySelectorAll("[data-csv]").forEach((b) => b.addEventListener("click", () => {
+  if (b.dataset.csv === "raw") saveFile("raw_users_export.csv", toCsv(S.raw, RAW_COLUMNS), b);
+  else saveFile("clean_users.csv", toCsv(S.clean, ["id", "month", "channel", "country", "device", "plan", "age", "first_deposit", "card_activated", "tx_7d",
+    "salary_iban", "savings_opened", "days_to_deposit", "value_90d", "valuable", "card_spend_day60"]), b);
+}));
+
+// ---------- training ----------
+async function trainModel(prep, kind, opts, ui) {
+  const y = kind === "clf" ? S.fit.map((u) => u.valuable) : S.fit.map((u) => Math.log1p(u.value_90d));
+  const b = createBooster(prep.fit, prep.nFeat, prep.nBins, y, { ...opts, loss: kind === "clf" ? "logloss" : "squared", lambda: 1, minChildWeight: 1, subsample: 0.8, colsample: 0.8 });
+  const sample = Array.from({ length: 3000 }, (_, i) => Math.floor(i * S.fit.length / 3000));
+  const trS = new Float64Array(sample.length).fill(b.base), vaS = new Float64Array(S.val.length).fill(b.base);
+  const truth = (u) => (kind === "clf" ? u.valuable : u.value_90d);
+  const trT = sample.map((i) => truth(S.fit[i])), vaT = S.val.map(truth);
+  const metric = kind === "clf" ? auc : (t, s) => spearman(s, t);
+  const curveTr = [], curveVa = []; let best = { n: 1, score: -1 };
+  for (let t = 1; t <= opts.trees; t++) {
+    const tree = b.addTree();
+    if (ui) {
+      sample.forEach((i, k) => (trS[k] += opts.learningRate * treeOutput(tree, prep.fit, prep.nFeat, i)));
+    }
+    for (let i = 0; i < S.val.length; i++) vaS[i] += opts.learningRate * treeOutput(tree, prep.val, prep.nFeat, i);
+    if (t % 2 === 0 || t === opts.trees) {
+      const v = metric(vaT, vaS); if (v > best.score) best = { n: t, score: v };
+      if (ui) { curveTr.push([t, metric(trT, trS)]); curveVa.push([t, v]); }
+    }
+    if (t % 5 === 0 || t === opts.trees) {
+      if (ui) { ui.progress(t / opts.trees, `· ${t} of ${opts.trees} trees built`); drawCurve(ui.chart, kind, curveTr, curveVa, opts.trees, t === opts.trees ? best : null); }
+      await tick();
+    }
+  }
+  b.trees.length = best.n;   // early stopping: keep only the best number of trees
+  return b;
+}
+
+function drawCurve(id, kind, tr, va, xMax, best) {
+  const all = tr.concat(va).map((p) => p[1]);
+  const yMin = Math.max(0, Math.floor(Math.min(...all) * 20) / 20), yMax = Math.min(1, Math.ceil(Math.max(...all) * 20) / 20 + 0.02);
+  lineChart(id, { title: kind === "clf" ? "Model A · AUC (higher = better)" : "Model B · Spearman (higher = better)",
+    series: [{ name: "training users", color: C.mute, points: tr }, { name: "month 9 (check)", color: kind === "clf" ? C.r4 : C.r5, points: va }],
+    xMax, yMin, yMax, marker: best ? { x: best.n, label: `kept ${best.n} trees` } : null });
+}
+
+function setBusy(busy, text) {
+  const pill = $("pill"); pill.className = "pill " + (busy ? "busy" : "ready"); pill.textContent = text;
+  $("train").disabled = busy;
+  ["trees", "depth", "lr"].forEach((i) => ($(i).disabled = busy));
+  document.querySelectorAll("[data-lock]").forEach((el) => el.classList.toggle("locked", busy));
+}
+
+async function trainAll(first) {
+  const opts = { trees: +$("trees").value, depth: +$("depth").value, learningRate: +$("lr").value };
+  setBusy(true, "Training…");
+  const bar = (id) => (p, txt) => { $(id).style.width = 100 * p + "%"; $(id + "-t").textContent = txt; };
+  bar("pb1")(0, ""); bar("pb2")(0, "");
+  const t0 = performance.now();
+  S.clf = await trainModel(S.prep, "clf", opts, { chart: "c-curve-clf", progress: bar("pb1") });
+  S.reg = await trainModel(S.prep, "reg", opts, { chart: "c-curve-reg", progress: bar("pb2") });
+  const secs = ((performance.now() - t0) / 1000).toFixed(1);
+  $("train-info").textContent = `${opts.trees * 2} trees on ${S.fit.length.toLocaleString("en")} users in ${secs} s, in your browser`;
+  evaluate(first);
+  setBusy(false, "Ready");
+  $("hero-status").textContent = `Trained live in ${secs} s · simulated data`;
+  if (first) trainLeak();
+}
+
+// ---------- evaluation ----------
+function evaluate(first) {
+  const p = S.prep, nF = p.nFeat, n = S.test.length;
+  const yT = S.test.map((u) => u.valuable), vT = S.test.map((u) => u.value_90d);
+  const prob = Array.from(predictRaw(S.clf, p.test, nF, n), sigmoid);
+  const fitLog = predictRaw(S.reg, p.fit, nF, S.fit.length);
+  S.calib = (S.fit.reduce((a, u) => a + u.value_90d, 0) / S.fit.length) / (Array.from(fitLog).reduce((a, v) => a + Math.expm1(v), 0) / S.fit.length);
+  const value = Array.from(predictRaw(S.reg, p.test, nF, n), (v) => Math.expm1(v) * S.calib);
+
+  const seg = {};
+  for (const u of S.trainAll) { const k = u.channel + "|" + u.plan; seg[k] = seg[k] || { v: 0, y: 0, n: 0 }; seg[k].v += u.value_90d; seg[k].y += u.valuable; seg[k].n++; }
+  const base = S.test.map((u) => seg[u.channel + "|" + u.plan]);
+  S.base = { auc: auc(yT, base.map((s) => s.y / s.n)), sp: spearman(base.map((s) => s.v / s.n), vT) };
+  S.model = { auc: auc(yT, prob), sp: spearman(value, vT) };
+
+  const order = value.map((_, i) => i).sort((a, b) => value[a] - value[b]);
+  const dec = Array.from({ length: 10 }, () => ({ sum: 0, n: 0 }));
+  order.forEach((i, r) => { const d = Math.floor(r * 10 / n); dec[d].sum += vT[i]; dec[d].n++; });
+  const total = dec.reduce((a, d) => a + d.sum, 0);
+  const top10 = dec[9].sum / total;
+  $("js-scores").textContent = `${f2(S.model.auc)} and ${f2(S.model.sp)}`;
+
+  // hero
+  document.querySelectorAll(".kpi").forEach((k) => k.classList.remove("loading"));
+  countUp($("k-auc"), S.model.auc, f2); countUp($("k-sp"), S.model.sp, f2); S.top10 = top10; countUp($("k-top"), top10 * 10, (x) => x.toFixed(1) + "×"); $("k-top-x").textContent = (top10 * 10).toFixed(1) + "×";
+
+  // results meters
+  const meter = (id, track, v, b, target) => {
+    $(id).textContent = f2(v);
+    const el = $(track);
+    el.innerHTML = `<div class="fill"></div><div class="mark" style="left:${100 * target}%"></div><div class="base" style="left:${100 * b}%" title="simple rule ${f2(b)}"></div>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => (el.querySelector(".fill").style.width = 100 * v + "%")));
+  };
+  meter("m-auc", "t-auc", S.model.auc, S.base.auc, 0.75);
+  meter("m-sp", "t-sp", S.model.sp, S.base.sp, 0.5);
+  const acc = prob.filter((q, i) => (q >= 0.5 ? 1 : 0) === yT[i]).length / n, allNo = yT.filter((y) => !y).length / n;
+  $("acc-text").innerHTML = `The model is right ${pct(acc)} of the time. But saying "not valuable" to everyone is already right ${pct(allNo)} of the time, because most users aren't valuable. Accuracy hides that. AUC doesn't. (The simple rule scores AUC ${f2(S.base.auc)} and Spearman ${f2(S.base.sp)}.)`;
+  showLeak();
+
+  // channels
+  S.channels = CHANNELS.map((c) => {
+    const idx = []; S.test.forEach((u, i) => u.channel === c && idx.push(i));
+    const avg = (f) => idx.reduce((a, i) => a + f(i), 0) / idx.length;
+    return { c, cal: avg((i) => value[i]), real: avg((i) => vT[i]) };
+  }).sort((a, b) => b.real - a.real);
+  const worst = S.channels.reduce((a, r) => (Math.abs(r.cal - r.real) / r.real > Math.abs(a.cal - a.real) / a.real ? r : a));
+  $("calib-lead").innerHTML = `The model learns on a log scale, so its raw euros come out about <b>${S.calib.toFixed(1)}× too low</b>. One factor, learned on training data only, fixes the level without changing the order.`;
+  $("calib-check").textContent = `Biggest gap after calibration: ${worst.c}, ${eur(worst.cal)} predicted vs ${eur(worst.real)} actual. That's the first channel I'd check before sending values to Google.`;
+  drawChannels();
+
+  // deciles
+  $("biz-title").textContent = `The top 10% it picks bring ${pct(top10)} of all the value.`;
+  const means = dec.map((d) => d.sum / d.n), rising = means.every((m, i) => i === 0 || m >= means[i - 1]);
+  $("biz-lead").textContent = rising
+    ? "Test users sorted into 10 groups by predicted value. Each group is worth more than the one before, which is exactly what bidding needs."
+    : "Test users sorted into 10 groups by predicted value. The trend goes clearly up, with small bumps between neighbouring groups.";
+  barChart("c-deciles", { title: "Real avg 90-day value (€) · group 1 = lowest 10%", labels: dec.map((_, i) => String(i + 1)),
+    series: [{ name: "€", color: C.mute, colors: dec.map((_, i) => (i >= 7 ? RAINBOW[i - 4] : "#3a404b")), values: dec.map((d) => d.sum / d.n) }],
+    yMax: Math.ceil((dec[9].sum / dec[9].n) / 20) * 20, format: (x) => Math.round(x) });
+
+  // importance
+  const imp = gainImportance(S.reg, nF), g = {};
+  p.names.forEach((nm, i) => (g[groupOf(nm)] = (g[groupOf(nm)] || 0) + imp[i]));
+  const sum = Object.values(g).reduce((a, b) => a + b, 0), top = Object.entries(g).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  hbarChart("c-imp", { title: "How much each feature helped the model (share of total gain)", labels: top.map(([k]) => LABELS[k] || k), values: top.map(([, v]) => v / sum), format: pct });
+
+  if (first) buildForm();
+  scoreUser(); updateMonitor();
+}
+
+function drawChannels() {
+  const mode = document.querySelector("#calib-seg .on").dataset.v;
+  const pred = S.channels.map((r) => (mode === "cal" ? r.cal : r.cal / S.calib));
+  barChart("c-channels", { title: "Average 90-day value per channel (€)", labels: S.channels.map((r) => r.c.replace("_", " ")),
+    series: [{ name: mode === "cal" ? "predicted (calibrated)" : "predicted (raw)", color: mode === "cal" ? C.r5 : "#4b5563", values: pred }, { name: "actual", color: C.r3, values: S.channels.map((r) => r.real) }],
+    yMax: Math.ceil(Math.max(...S.channels.map((r) => Math.max(r.cal, r.real))) / 5) * 5, format: (x) => "€" + Math.round(x), rotate: true });
+}
+document.querySelectorAll("#calib-seg button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("#calib-seg button").forEach((x) => x.classList.toggle("on", x === b));
+  if (S.channels) drawChannels();
+}));
+
+// ---------- leakage ----------
+async function trainLeak() {
+  const p = prepare(true), opts = { trees: 150, depth: 4, learningRate: 0.1 };
+  const clf = await trainModel(p, "clf", opts, null), reg = await trainModel(p, "reg", opts, null);
+  S.leak = { auc: auc(S.test.map((u) => u.valuable), predictRaw(clf, p.test, p.nFeat, S.test.length)),
+    sp: spearman(Array.from(predictRaw(reg, p.test, p.nFeat, S.test.length)), S.test.map((u) => u.value_90d)) };
+  $("leak-switch").disabled = false; $("leak-ready").textContent = "";
+}
+function showLeak() {
+  const on = $("leak-switch").getAttribute("aria-checked") === "true" && S.leak;
+  const v = on ? S.leak : S.model;
+  $("l-auc").textContent = f2(v.auc); $("l-sp").textContent = f2(v.sp);
+  $("cmp-auc").classList.toggle("danger", !!on); $("cmp-sp").classList.toggle("danger", !!on);
+  $("leak-verdict").innerHTML = on
+    ? `<b>Almost perfect, and useless.</b> On day 7, day-60 spend doesn't exist yet. When a score looks this good, my first move is to look for a leak, not to celebrate.`
+    : `Only data available on day 7 is used. Scores are realistic: AUC ${f2(S.model.auc)}, Spearman ${f2(S.model.sp)}.`;
+}
+$("leak-switch").addEventListener("click", (e) => {
+  const sw = e.currentTarget; sw.setAttribute("aria-checked", sw.getAttribute("aria-checked") === "true" ? "false" : "true"); showLeak();
+});
+
+// ---------- try a user ----------
+const FORM = [
+  ["channel", CHANNELS], ["plan", ["free", "core", "pro", "elite"]], ["country", ["NL", "DE", "FR", "IT", "ES", "BE", "Other"]], ["device", ["ios", "android"]],
+  ["age", "num"], ["first_deposit", "num"], ["tx_7d", "num"], ["days_to_deposit", "num"],
+  ["card_activated", [1, 0]], ["salary_iban", [1, 0]], ["savings_opened", [1, 0]],
+];
+const PRESETS = {
+  "Engaged from day 1": { channel: "referral", plan: "pro", country: "NL", device: "ios", age: 31, first_deposit: 400, tx_7d: 9, days_to_deposit: 1, card_activated: 1, salary_iban: 1, savings_opened: 1 },
+  "Typical new user": { channel: "google_search", plan: "core", country: "DE", device: "ios", age: 29, first_deposit: 150, tx_7d: 4, days_to_deposit: 2, card_activated: 1, salary_iban: 0, savings_opened: 0 },
+  "Signed up, then silent": { channel: "social", plan: "free", country: "ES", device: "android", age: 24, first_deposit: 0, tx_7d: 0, days_to_deposit: 8, card_activated: 0, salary_iban: 0, savings_opened: 0 },
+};
+function buildForm() {
+  $("user-form").innerHTML = FORM.map(([k, o]) => `<label>${LABELS[k]}${o === "num" ? `<input type="number" id="f-${k}" min="0" step="1">`
+    : `<select id="f-${k}">${o.map((v) => `<option value="${v}">${v === 1 ? "yes" : v === 0 ? "no" : String(v).replace("_", " ")}</option>`).join("")}</select>`}</label>`).join("");
+  $("presets").innerHTML = Object.keys(PRESETS).map((k) => `<button class="chip">${k}</button>`).join("");
+  [...$("presets").children].forEach((b) => b.addEventListener("click", () => applyPreset(b.textContent)));
+  FORM.forEach(([k]) => $("f-" + k).addEventListener("input", () => { [...$("presets").children].forEach((b) => b.classList.remove("on")); scoreUser(); }));
+  applyPreset("Typical new user");
+}
+function applyPreset(name) {
+  const p = PRESETS[name]; FORM.forEach(([k]) => ($("f-" + k).value = p[k]));
+  [...$("presets").children].forEach((b) => b.classList.toggle("on", b.textContent === name));
+  scoreUser();
+}
+function scoreUser() {
+  if (!S.clf) return;
+  const u = {};
+  FORM.forEach(([k, o]) => { const v = $("f-" + k).value; u[k] = o === "num" ? Math.max(0, +v || 0) : typeof o[0] === "number" ? +v : v; });
+  if (!(u.age >= 18 && u.age <= 100)) u.age = 32;              // same rule as the cleaning: missing or impossible age → median
+  if (u.first_deposit === 0) u.days_to_deposit = 8;            // no deposit means "never" in the data
+  if (u.first_deposit > 0 && u.days_to_deposit > 7) u.days_to_deposit = 7;
+  const p = S.prep, bins = binRows([toRow(u, false)], p.cuts);
+  $("u-prob").textContent = pct(sigmoid(predictRaw(S.clf, bins, p.nFeat, 1)[0]));
+  $("u-value").textContent = eur(Math.expm1(predictRaw(S.reg, bins, p.nFeat, 1)[0]) * S.calib);
+  const contrib = explainRow(S.reg, bins, p.nFeat), g = {};
+  p.names.forEach((nm, i) => (g[groupOf(nm)] = (g[groupOf(nm)] || 0) + contrib[i]));
+  const top = Object.entries(g).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 7);
+  hbarChart("c-contrib", { title: "What moved this prediction, vs an average user", labels: top.map(([k]) => LABELS[k] || k), values: top.map(([, v]) => v), diverging: true });
+}
+
+// ---------- monitoring ----------
+function updateMonitor() {
+  const share = +$("social").value / 100; $("o-social").textContent = Math.round(share * 100) + "%";
+  if (!S.clf) return;
+  const m13 = simulateUsers(3000, 13, 1, makeRng(1300), channelMixWithSocial(share));
+  const p = S.prep, bins = binRows(m13.map((u) => toRow(u, false)), p.cuts);
+  const pNew = Array.from(predictRaw(S.clf, bins, p.nFeat, m13.length), sigmoid);
+  S.pRef = S.pRef && S.pRefFor === S.clf ? S.pRef : Array.from(predictRaw(S.clf, p.fit, p.nFeat, S.fit.length), sigmoid); S.pRefFor = S.clf;
+  const mix = (l) => CHANNELS.map((c) => l.filter((u) => u.channel === c).length / l.length);
+  const psiCh = psi(mix(S.fit), mix(m13)), psiSc = psi(decileShares(S.pRef, S.pRef), decileShares(S.pRef, pNew));
+  const aucNew = auc(m13.map((u) => u.valuable), pNew);
+  const lvl = (v) => (v < 0.1 ? ["ok", "stable"] : v < 0.25 ? ["watch", "watch"] : ["alert", "investigate"]);
+  const card = (v, txt, [cls, st]) => `<div class="light ${cls}"><b>${v}</b><span>${txt}</span><br><span class="st">${st}</span></div>`;
+  $("lights").innerHTML = card(psiCh.toFixed(2), "PSI · who signs up (channel mix)", lvl(psiCh)) + card(psiSc.toFixed(2), "PSI · the model's scores", lvl(psiSc)) +
+    card(f2(aucNew), "AUC on month 13 · only known 90 days later", aucNew >= 0.75 ? ["ok", "still good"] : ["alert", "dropping"]);
+  $("monitor-text").innerHTML = psiCh < 0.1 && psiSc < 0.1 ? "Nothing moved enough to worry about. Normal monitoring."
+    : aucNew >= 0.75 ? "<b>The users changed, and 90 days later we see the model still works.</b> So when PSI moves, I flag it and watch closely, without retraining in a panic."
+    : "<b>The users changed and the model got worse.</b> PSI gave the warning first. Time to look at the new campaign and retrain on recent months.";
+}
+$("social").addEventListener("input", updateMonitor);
+
+// ---------- code + downloads ----------
+function highlight(src) {
+  return src.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").split("\n").map((line) => {
+    const m = line.match(/^(\s*)(\/\/|#)(.*)$/);
+    if (m) return `${m[1]}<span class="c">${m[2]}${m[3]}</span>`;
+    return line.replace(/\b(function|const|let|return|for|if|else|while|of|new|def|import|from|in|lambda|await|async)\b/g, '<span class="k">$1</span>');
+  }).join("\n");
+}
+const TABS = { "cleanUsers()": () => cleanUsers.toString(), "makeRawExport()": () => makeRawExport.toString(), "buildTree()": () => buildTree.toString(), "createBooster()": () => createBooster.toString(), "explainRow()": () => explainRow.toString(),
+  "auc() · spearman()": () => auc.toString() + "\n\n" + spearman.toString(), "psi()": () => psi.toString(), "Python + XGBoost": () => FILES["pltv_model.py"] };
+$("tabs").innerHTML = Object.keys(TABS).map((k) => `<button>${k}</button>`).join("");
+const showTab = (name) => { [...$("tabs").children].forEach((b) => b.classList.toggle("on", b.textContent === name)); $("code-view").innerHTML = highlight(TABS[name]()); };
+[...$("tabs").children].forEach((b) => b.addEventListener("click", () => showTab(b.textContent)));
+showTab("cleanUsers()");
+
+const FILE_INFO = { "README.md": "How to run it + expected output", "requirements.txt": "The 6 libraries needed",
+  "pltv_model.py": "Full pipeline with XGBoost", "predict_example.py": "Score new users with the saved models" };
+$("files").innerHTML = Object.keys(FILE_INFO).map((f) => `<div class="file"><div><b>${f}</b><span>${FILE_INFO[f]}</span></div><div class="acts"><button class="btn" data-dl="${f}">Download</button><button class="btn2" data-cp="${f}">Copy</button></div></div>`).join("");
+let downloader = null;
+if (window.claude && window.claude.use) window.claude.use("downloads").then((d) => (downloader = d)).catch(() => {});
+document.querySelectorAll("[data-dl]").forEach((b) => b.addEventListener("click", () => saveFile(b.dataset.dl, FILES[b.dataset.dl], b)));
+document.querySelectorAll("[data-cp]").forEach((b) => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(FILES[b.dataset.cp]); b.textContent = "Copied ✓"; }
+  catch { b.textContent = "Select in Code ↑"; }
+  setTimeout(() => (b.textContent = "Copy"), 1800);
+}));
+
+// ---------- controls ----------
+[["trees", "o-trees", (v) => v], ["depth", "o-depth", (v) => v], ["lr", "o-lr", (v) => (+v).toFixed(2)]].forEach(([i, o, f]) => $(i).addEventListener("input", () => ($(o).textContent = f($(i).value))));
+$("toggle-settings").addEventListener("click", () => $("settings").classList.toggle("open"));
+$("train").addEventListener("click", () => trainAll(false));
+
+// ---------- start ----------
+loadData();
+trainAll(true);
+
+// ---------- in-page links: scroll to the exact section ----------
+// scrollIntoView works whoever does the scrolling: this page, or the app that shows it.
+// A second, instant correction runs once the smooth scroll has settled, in case anything moved.
+function goTo(el) {
+  // Instant jump, then re-check twice: smooth scrolling inside an app's frame is unreliable
+  // on some phones, and an instant jump always lands where it should.
+  const offset = innerWidth < 780 ? 36 : 44;            // skip the empty space above the chapter title
+  const jump = () => {
+    const se = document.scrollingElement || document.documentElement;
+    if (se.scrollHeight > innerHeight + 10) {
+      se.scrollTop = Math.max(0, el.getBoundingClientRect().top + se.scrollTop + offset - 16);   // this page scrolls
+    } else {
+      (el.querySelector(".kicker") || el).scrollIntoView({ block: "start" });                      // the app around it scrolls
+    }
+  };
+  jump(); setTimeout(jump, 120); setTimeout(jump, 450);
+  const k = el.querySelector(".kicker, h2");
+  if (k) { k.classList.remove("flash"); void k.offsetWidth; k.classList.add("flash"); }
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const el = document.getElementById(a.getAttribute("href").slice(1));
+  if (!el) return;
+  e.preventDefault();
+  el.querySelectorAll(".reveal").forEach((r) => r.classList.add("in"));
+  goTo(el);
+});
+
+// ================= Mini Joseph =================
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const avatar = (id) => `<svg class="av"><use href="#${id}"/></svg>`;
+function typeInto(el, text, speed = 16) {
+  if (reduced) { el.textContent = text; return Promise.resolve(); }
+  el.textContent = ""; el.classList.add("caret");
+  return new Promise((done) => {
+    let i = 0;
+    const step = () => { el.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(step, speed); else { el.classList.remove("caret"); done(); } };
+    step();
+  });
+}
+
+// 1. guided tour: one line from me at the top of each chapter
+const TOUR = {
+  idea: "This is the exact problem in the job description. I wanted to feel it, not just read it.",
+  method: "If you read only one part, read this one. It's how I'd work in your team, and each step opens the chapter that shows it.",
+  data: "I always start by looking at the data. Here, almost half the users bring nothing, and that changes everything.",
+  clean: "Cleaning isn't glamorous, but a model is only as good as its data.",
+  insights: "Before any model, simple averages already told me that week 1 matters most.",
+  model: "I wrote the boosting myself, so I really understand what XGBoost does under the hood.",
+  results: "I always compare with a simple rule. If the model can't beat it, it's not worth shipping.",
+  leak: "My favourite part. A 0.99 is a red flag, not a win.",
+  calib: "Marketing doesn't bid with rankings, it bids with money. So the amounts have to be right too.",
+  user: "If I can't explain a prediction, I don't trust it. Neither should marketing.",
+  business: "This is the chart I'd bring to the marketing team.",
+  monitor: "Models break quietly. I'd rather hear the alarm on day 1 than see the damage on day 90.",
+  code: "Read live from this page, nothing pasted.",
+  download: "Run it, break it, and tell me what you'd change.",
+  next: "This is the part I care about most: turning a model into better decisions.",
+};
+const tourSeen = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (!e.isIntersecting) return;
+  tourSeen.unobserve(e.target);
+  const bub = e.target.querySelector(".txt");
+  setTimeout(() => typeInto(bub, bub.dataset.text), 350);
+}), { threshold: 0.6 });
+for (const [id, text] of Object.entries(TOUR)) {
+  const lead = document.querySelector(`#${id} .lead`);
+  if (!lead) continue;
+  const div = document.createElement("div");
+  div.className = "mj";
+  div.innerHTML = `${avatar("av-mj")}<div class="bub"><span class="who">Mini Joseph</span><span class="stack"><span class="ghost"></span><span class="txt"></span></span></div>`;
+  div.querySelector(".ghost").textContent = text;   // reserves the final height, so the page never jumps while typing
+  div.querySelector(".txt").dataset.text = text;
+  lead.after(div);
+  tourSeen.observe(div);
+}
+
+// 2. ask-me chat: scripted answers, so nothing is ever made up
+const num = () => ({ auc: S.model ? f2(S.model.auc) : "0.80", sp: S.model ? f2(S.model.sp) : "0.55", top: S.top10 ? pct(S.top10) : "33%" });
+const QA = [
+  ["Who are you?", () => "I'm Mini Joseph, a scripted guide to this page. Every answer here was written by the real Joseph, so nothing is made up."],
+  ["What does the model do?", () => `One week after sign-up, it predicts how much a new user will bring in 90 days. Google Ads can then bid more for people who look like the valuable ones. <a data-go="idea">See the idea →</a>`],
+  ["Is the data real?", () => `No, it's simulated: 24,000 users I generated myself. A good score proves the method works end to end, not that these exact signals predict real users. Only real data can tell us that. <a data-go="data">See the data →</a>`],
+  ["How did you clean the data?", () => `I added typical export problems on purpose (duplicates, typos, text amounts, missing ages), then fixed them in 8 steps. You can switch between Before and After. <a data-go="clean">See the cleaning →</a>`],
+  ["Is the score good?", () => `On months it never saw, it gets AUC ${num().auc} and Spearman ${num().sp}. That's above the job's targets (0.75 and 0.50), and clearly above a simple channel rule. The top 10% it picks bring ${num().top} of all the value. <a data-go="results">See the results →</a>`],
+  ["Why XGBoost?", () => `It handles a mix of categories and numbers, finds non-linear patterns and is fast. I also wrote a small version myself so I understand what it does inside. <a data-go="model">Watch it train →</a>`],
+  ["What's the leak?", () => `Card spend on day 60 predicts value almost perfectly, but on day 7 it doesn't exist yet. Adding it gives a fake 0.99. When a score looks too good, I look for a leak first. <a data-go="leak">Try the switch →</a>`],
+  ["Did you use AI to build this?", () => "Yes. I used Claude Code as a coding assistant, like the job says. AI helped me write and debug the code. The choices are mine (the time split, the baseline, the leak test, the calibration), and I can explain each one."],
+  ["What's the real-life value?", () => `Ad budget goes to people likely to bring value, 12 weeks before the real value is known, and the insights help onboarding too. It can extend to other ad platforms, new markets and churn. <a data-go="next">See what's next →</a>`],
+  ["What would you do in month 1?", () => `Audit what's really known at day 7, agree with marketing and finance on what "value" means, and build the baseline on real data. Then build, prove it on one campaign, and scale. <a data-go="next">See the plan →</a>`],
+  ["Why bunq?", () => "I was born in Lebanon and grew up in Paris, and I've seen what happens to people when their bank fails them. bunq makes banking easy, wherever you are. Helping it find more people who need it is exactly the work I want to do."],
+  ["How do I reach Joseph?", () => 'Email <a href="mailto:josephsbeiti@gmail.com">josephsbeiti@gmail.com</a> or <a href="https://www.linkedin.com/in/joseph-sbeiti/" target="_blank" rel="noopener">LinkedIn</a>. He\'ll be very happy to hear from you.'],
+];
+const asked = new Set();
+function chatAdd(cls, html) {
+  const m = document.createElement("div"); m.className = "m " + cls; m.innerHTML = html;
+  $("msgs").appendChild(m); $("msgs").scrollTop = $("msgs").scrollHeight; return m;
+}
+function renderQs() {
+  $("qs").innerHTML = QA.map(([q], i) => (asked.has(i) ? "" : `<button data-q="${i}">${q}</button>`)).join("") || '<span class="hint">That’s everything. Thanks for reading!</span>';
+}
+$("qs").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-q]"); if (!b) return;
+  const i = +b.dataset.q; asked.add(i); renderQs();
+  chatAdd("me", QA[i][0]);
+  const t = chatAdd("bot", '<span class="typing"><span></span><span></span><span></span></span>');
+  setTimeout(() => { t.innerHTML = QA[i][1](); $("msgs").scrollTop = $("msgs").scrollHeight; }, reduced ? 0 : 650);
+});
+$("msgs").addEventListener("click", (e) => {
+  const a = e.target.closest("[data-go]"); if (!a) return;
+  if (innerWidth < 780) $("chat").classList.remove("open");
+  const el = $(a.dataset.go); el.querySelectorAll(".reveal").forEach((r) => r.classList.add("in"));
+  goTo(el);
+});
+let chatStarted = false;
+$("chat-btn").addEventListener("click", () => {
+  $("chat").classList.toggle("open");
+  if (!chatStarted) { chatStarted = true; chatAdd("bot", "Hi! I'm Mini Joseph. Pick a question below and I'll answer in a sentence or two."); renderQs(); }
+});
+$("chat-x").addEventListener("click", () => $("chat").classList.remove("open"));
+
+// 3. the duo: Mini Joseph and Treebie (the model) at the end
+const DUO = [
+  ["tree", () => `Hi, I'm Treebie. Technically, ${S.reg ? S.reg.trees.length : "a few dozen"} tiny decision trees in a trench coat.`],
+  ["mj", () => `Treebie spots valuable users with an AUC of ${num().auc}. Not bad for a bunch of trees.`],
+  ["tree", "Only because Joseph stopped me from cheating with day-60 data. I really wanted that 0.99."],
+  ["mj", "A 0.99 is a red flag, buddy. We've talked about this."],
+  ["tree", "Fine. But I'm tired of simulated users. I want to meet the real Evas."],
+  ["mj", "Same here. That's why we're on this page."],
+];
+let duoRun = 0;
+async function playDuo() {
+  const run = ++duoRun, box = $("duo"); box.innerHTML = "";
+  while (!S.reg) await new Promise((r) => setTimeout(r, 200));   // wait for the model, so the numbers it quotes are real
+  if (run !== duoRun) return;
+  // build every line first (invisible), so the page never grows or jumps while they type
+  const lines = DUO.map(([who, text]) => {
+    const line = document.createElement("div");
+    line.className = "line" + (who === "tree" ? " r" : "");
+    const said = typeof text === "function" ? text() : text;
+    line.innerHTML = `${avatar(who === "tree" ? "av-tree" : "av-mj")}<div class="bub"><span class="stack"><span class="ghost"></span><span class="txt"></span></span></div>`;
+    line.querySelector(".ghost").textContent = said;
+    box.appendChild(line);
+    return { line, said };
+  });
+  const both = document.createElement("div"); both.className = "both line"; both.textContent = "So… can Joseph join the team?";
+  box.appendChild(both);
+  for (const { line, said } of lines) {
+    if (run !== duoRun) return;
+    line.classList.add("show");
+    await typeInto(line.querySelector(".txt"), said, 14);
+    await new Promise((r) => setTimeout(r, reduced ? 0 : 450));
+  }
+  if (run === duoRun) both.classList.add("show");
+}
+
+const duoSeen = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { duoSeen.disconnect(); playDuo(); } }), { threshold: 0.3 });
+duoSeen.observe($("duo-replay"));
+$("duo-replay").addEventListener("click", playDuo);
+
+</script>
+</body>
+</html>
