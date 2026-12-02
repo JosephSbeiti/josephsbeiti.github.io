@@ -2140,8 +2140,8 @@ setInterval(function(){if(overT>0)applyCols(cols)},50);
       var CMD={help:'Commands: whoami, journey, skills, languages, projects, contact, cv, date, clear, sudo hire-me',
         whoami:'Joseph Sbeiti. Strategy consultant in digital transformation, building AI and software on the side.',
         journey:'Paris → Lille → Raleigh → Beirut → Raleigh → Paris → ?',
-        skills:'Digital transformation, AI product design, PMO, business analysis, process automation (Excel VBA, Python), Power BI, C++.',
-        languages:'English, French, Arabic (native) · Spanish A2 · Dutch, learning',
+        skills:'Digital transformation, AI product design, PMO, Agile/Scrum, business analysis, process automation (Excel VBA, Python), Power BI, C++.',
+        languages:'English, French, Arabic (native) · Spanish A2 · German A2',
         projects:'MegaMind (AI brain + digital twin) · New-user value model (XGBoost, live demo) · Energy profiles (k-means) · International Signature (full platform) · robotics prototypes',
         contact:'josephsbeiti@gmail.com · linkedin.com/in/joseph-sbeiti',
         ls:'Energy.app  Concierge.app  Robot.app  Notes  cv.pdf'};
@@ -2218,7 +2218,7 @@ $$('#eqSeg button').forEach(function(b){b.onclick=function(){eqSet(b.dataset.c)}
 if($('#eq'))new IntersectionObserver(function(es,o){if(es[0].isIntersecting){eqSet('lbn');o.disconnect()}},{threshold:.3}).observe($('#eq'));
 
 /* thesis + programme + automation */
-var PG=['Collaborating with a director to frame the programme’s 2030 ambitions, scope, IT architecture impacts, project initiative details, methodology and governance for Safran Aircraft Engines’ IT department.','Developing the change management strategy to communicate the value of the transformation, address concerns and unite 640+ employees, including an offshore hub in India.','Co-designed and co-led the delivery of 3 AI agents with engineers, from ideation to implementation, applying responsible AI principles and ethical data use.','As PMO lead: monitoring roadmaps and risk logs, tracking progress, coordinating stakeholders, identifying improvements and raising alerts.'];
+var PG=['Collaborating with a director to frame the programme’s 2030 ambitions, scope, IT architecture impacts, project initiative details, methodology and governance for Safran Aircraft Engines’ IT department.','Developing the change management strategy to communicate the value of the transformation, address concerns and unite 640+ employees, including an offshore hub in India.','Co-designed and co-led the delivery of 3 AI agents with engineers, from ideation to launch and handover, applying responsible AI principles and ethical data use.','As PMO lead: monitoring roadmaps and risk logs, tracking progress, coordinating stakeholders, identifying improvements and raising alerts.'];
 var pst=$$('.pstep');function pg(i){pst.forEach(function(b,k){b.setAttribute('aria-pressed',k===i)});$('#pdetail').textContent=PG[i]}pst.forEach(function(b,i){b.onclick=function(){pg(i)}});pg(0);
 /* time saved: the 15 minutes light up */
 (function(){var sv=$('#saved'),n=$('#svN');new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();setTimeout(function(){sv.classList.add('go');var t0=null;(function st(ts){if(!t0)t0=ts;var p=RM?1:clamp((ts-t0)/1300,0,1);n.textContent=Math.round(15*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)})(performance.now())},RM?0:400)},{threshold:.55}).observe(sv)})();
