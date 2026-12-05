@@ -1103,7 +1103,7 @@ body.gl-open .dock{transform:translateY(150%)}
           <div class="fl-left">
             <span class="chap">Chapter 5 of 5</span>
             <div class="stop"><span class="city decode">Paris</span><span class="when">Since 2026</span></div>
-            <div class="glass pad fc bc" data-depth="1"><span class="bk">Digital transformation strategy</span><b class="bn one">Safran Aircraft Engines <span>· IT department</span></b><span class="br">Digital Transformation Strategy Consultant</span><p class="bvia">With <b>Devoteam Digital Impulse</b>, the consulting firm I work for</p>
+            <div class="glass pad fc bc" data-depth="1"><span class="bk">Digital transformation strategy</span><b class="bn one">Safran Aircraft Engines <span>· IT department</span></b><span class="br">Consultant in Digital Transformation</span><p class="bvia">With <b>Devoteam Digital Impulse</b>, the consulting firm I work for</p>
               <div class="prog" role="group" aria-label="Programme" id="prog">
                 <button class="pstep" aria-pressed="true"><em>Frame</em><b>The 2030 ambition</b></button>
                 <button class="pstep" aria-pressed="false"><em>Drive</em><b>Change</b></button>
@@ -1392,7 +1392,6 @@ body.gl-open .dock{transform:translateY(150%)}
       </div>
       <div class="contact">
         <div class="row"><button class="addr" type="button" data-copy="josephsbeiti@gmail.com" data-mail="1">josephsbeiti@gmail.com</button><button class="copy" data-copy="josephsbeiti@gmail.com">Copy</button></div>
-        <div class="row"><a class="addr" href="tel:+33614340347">+33 6 14 34 03 47</a><button class="copy" data-copy="+33 6 14 34 03 47">Copy</button></div>
       </div>
     </div>
   </div>
@@ -2569,7 +2568,7 @@ $$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var 
   var P=new Float32Array(pts),gl=$('#gl'),btn=$('#globeBtn'),stage=$('#glStage'),cvg=$('#glcv'),card=$('#gcard'),pinsEl=$('#glPins'),view={lon:-20,lat:30,z:1},open=false,anim=0,spin=0,idle=true,routeT=1;
   var ROUTE=['beirut','paris','lille','usa','beirut','usa','paris'];
   var PL={beirut:{t:'Beirut',sub:'Lebanon',items:[['Where it starts','Born in Lebanon','French & Lebanese','#origin'],['2025','Assistant Key Account Manager','SITA Aero, aviation & travel technology','#journey']]},
-    paris:{t:'Paris',sub:'France',items:[['Growing up','French National Baccalauréat','with honours, 2021','#journey'],['2023','Sales Consultant, Louis Vuitton','Maison Place Vendôme','#journey'],['2026','Digital Transformation Strategy Consultant','Devoteam Digital Impulse, for Safran','#journey']]},
+    paris:{t:'Paris',sub:'France',items:[['Growing up','French National Baccalauréat','with honours, 2021','#journey'],['2023','Sales Consultant, Louis Vuitton','Maison Place Vendôme','#journey'],['2026','Consultant in Digital Transformation','Devoteam Digital Impulse, for Safran','#journey']]},
     lille:{t:'Lille',sub:'France',items:[['2021 – 2025','BBA in Global Management','SKEMA Business School · promotion president','#journey']]},
     usa:{t:'Raleigh',sub:'North Carolina, USA',items:[['2024','BBA final year','SKEMA Raleigh, on NC State’s campus','#journey'],['2025 – 2026','MSc International Business, AI & Data Analytics','SKEMA Business School, with NC State','#journey']]}};
   var pins={};Object.keys(PL).forEach(function(k2){var b=D.createElement('button');b.className='pin'+(k2==='lille'?' up':'');b.innerHTML='<b>'+PL[k2].t+'</b><i></i>';b.setAttribute('aria-label',PL[k2].t+': what happened here');b.onclick=function(){focus(k2)};pinsEl.appendChild(b);pins[k2]=b});
