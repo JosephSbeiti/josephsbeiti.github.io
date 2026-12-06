@@ -4,7 +4,7 @@
 
 **Live:** [josephsbeiti.github.io](https://josephsbeiti.github.io)
 
-Born in Lebanon, raised in Paris, studied in the USA. Digital transformation and AI: helping organisations and regions own their intelligence. Available in 2027, open to relocation.
+Born in Lebanon, raised in Paris, studied in the USA. Digital transformation and AI: helping organizations and regions own their intelligence. Available in 2027, open to relocation.
 
 ## What's inside
 
