@@ -1,6 +1,6 @@
-# Joseph Sbeiti · Portfolio
+# Amir Joseph Sbeiti · Portfolio
 
-[![Joseph Sbeiti, digital transformation and AI. Available in 2027.](og-image-2027.jpg)](https://josephsbeiti.github.io)
+[![Amir Joseph Sbeiti, digital transformation and AI. Available in 2027.](og-image-2027.jpg)](https://josephsbeiti.github.io)
 
 **Live:** [josephsbeiti.github.io](https://josephsbeiti.github.io)
 
@@ -16,4 +16,4 @@ Born in Lebanon, raised in Paris, studied in the USA. Digital transformation and
 
 Single self-contained `index.html`, no framework, hosted on GitHub Pages.
 
-[CV (PDF)](joseph_amir_sbeiti.pdf) · [LinkedIn](https://www.linkedin.com/in/joseph-sbeiti/) · josephsbeiti@gmail.com
+[CV (PDF)](joseph_amir_sbeiti.pdf) · [LinkedIn](https://www.linkedin.com/in/amir-joseph-sbeiti/) · amirsbeiti1@gmail.com
